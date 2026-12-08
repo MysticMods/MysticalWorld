@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 @Mixin(ApplyBonusCount.class)
 public class MixinApplyBonusCount {
@@ -37,8 +37,8 @@ public class MixinApplyBonusCount {
     }
   }
 
-  @Redirect(method = "run", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/storage/loot/functions/ApplyBonusCount$Formula;calculateNewCount(Ljava/util/Random;II)I"))
-  protected int redirectCount(ApplyBonusCount.Formula iFormula, Random random, int i, int i1) {
+  @Redirect(method = "run", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/storage/loot/functions/ApplyBonusCount$Formula;calculateNewCount(Lnet/minecraft/util/RandomSource;II)I"))
+  protected int redirectCount(ApplyBonusCount.Formula iFormula, RandomSource random, int i, int i1) {
     if (this.serendipityValue != -1) {
       return iFormula.calculateNewCount(random, i, i1 + this.serendipityValue);
     } else {

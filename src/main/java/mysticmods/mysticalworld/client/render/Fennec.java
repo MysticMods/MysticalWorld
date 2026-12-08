@@ -19,6 +19,6 @@ public class Fennec extends MobRenderer<FennecEntity, FennecModel> {
   @Override
   @Nonnull
   public ResourceLocation getTextureLocation(@Nonnull FennecEntity entity) {
-    return new ResourceLocation(MysticalWorld.MODID + ":textures/entity/fennec.png");
+    return MysticalWorld.rl("textures/entity/fennec.png");
   }
 }

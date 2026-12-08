@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class SilkwormRenderer extends MobRenderer<SilkwormEntity, SilkwormModel> {
-  private static final ResourceLocation SILKWORM_TEXTURE = new ResourceLocation(MysticalWorld.MODID, "textures/entity/silkworm.png");
+  private static final ResourceLocation SILKWORM_TEXTURE = MysticalWorld.rl("textures/entity/silkworm.png");
 
   public SilkwormRenderer(EntityRendererProvider.Context context) {
     super(context, new SilkwormModel(context.bakeLayer(ModelHolder.SILKWORM)), 0.15f);

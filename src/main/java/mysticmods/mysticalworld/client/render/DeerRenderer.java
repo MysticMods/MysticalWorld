@@ -1,5 +1,6 @@
 package mysticmods.mysticalworld.client.render;
 
+import mysticmods.mysticalworld.MysticalWorld;
 import mysticmods.mysticalworld.client.model.DeerModel;
 import mysticmods.mysticalworld.client.model.ModelHolder;
 import mysticmods.mysticalworld.entity.DeerEntity;
@@ -19,8 +20,8 @@ public class DeerRenderer extends MobRenderer<DeerEntity, DeerModel> {
   @Nonnull
   public ResourceLocation getTextureLocation(@Nonnull DeerEntity entity) {
     if (entity.getId() % 20 == 0) {
-      return new ResourceLocation("mysticalworld:textures/entity/rudolph.png");
+      return MysticalWorld.rl("textures/entity/rudolph.png");
     }
-    return new ResourceLocation("mysticalworld:textures/entity/deer.png");
+    return MysticalWorld.rl("textures/entity/deer.png");
   }
 }

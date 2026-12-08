@@ -1,5 +1,6 @@
 package mysticmods.mysticalworld.client.render;
 
+import mysticmods.mysticalworld.MysticalWorld;
 import mysticmods.mysticalworld.client.model.ModelHolder;
 import mysticmods.mysticalworld.client.model.SproutModel;
 import mysticmods.mysticalworld.entity.SproutEntity;
@@ -16,13 +17,13 @@ public class SproutRenderer extends MobRenderer<SproutEntity, SproutModel> {
   @Override
   public ResourceLocation getTextureLocation(SproutEntity entity) {
     if (entity.getType() == ModEntities.GREEN_SPROUT.get()) {
-      return new ResourceLocation("mysticalworld:textures/entity/sprout_green.png");
+      return MysticalWorld.rl("textures/entity/sprout_green.png");
     } else if (entity.getType() == ModEntities.TAN_SPROUT.get()) {
-      return new ResourceLocation("mysticalworld:textures/entity/sprout_tan.png");
+      return MysticalWorld.rl("textures/entity/sprout_tan.png");
     } else if (entity.getType() == ModEntities.PURPLE_SPROUT.get()) {
-      return new ResourceLocation("mysticalworld:textures/entity/sprout_purple.png");
+      return MysticalWorld.rl("textures/entity/sprout_purple.png");
     } else {
-      return new ResourceLocation("mysticalworld:textures/entity/sprout_red.png");
+      return MysticalWorld.rl("textures/entity/sprout_red.png");
     }
   }
 }

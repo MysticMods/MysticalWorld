@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 
 import java.util.BitSet;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import java.util.function.Function;
 
 public class DebugOreFeature extends OreFeature {
@@ -24,7 +24,7 @@ public class DebugOreFeature extends OreFeature {
   }
 
   public boolean place(FeaturePlaceContext<OreConfiguration> pContext) {
-    Random random = pContext.random();
+    RandomSource random = pContext.random();
     BlockPos blockpos = pContext.origin();
     WorldGenLevel worldgenlevel = pContext.level();
     OreConfiguration oreconfiguration = pContext.config();
@@ -55,7 +55,7 @@ public class DebugOreFeature extends OreFeature {
     return false;
   }
 
-  protected boolean doPlace(WorldGenLevel pLevel, Random pRandom, OreConfiguration pConfig, double pMinX, double pMaxX, double pMinZ, double pMaxZ, double pMinY, double pMaxY, int pX, int pY, int pZ, int pWidth, int pHeight) {
+  protected boolean doPlace(WorldGenLevel pLevel, RandomSource pRandom, OreConfiguration pConfig, double pMinX, double pMaxX, double pMinZ, double pMaxZ, double pMinY, double pMaxY, int pX, int pY, int pZ, int pWidth, int pHeight) {
     int i = 0;
     BitSet bitset = new BitSet(pWidth * pHeight * pWidth);
     BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
@@ -164,7 +164,7 @@ public class DebugOreFeature extends OreFeature {
     return i > 0;
   }
 
-  public static boolean canPlaceOre(BlockState pState, Function<BlockPos, BlockState> pAdjacentStateAccessor, Random pRandom, OreConfiguration pConfig, OreConfiguration.TargetBlockState pTargetState, BlockPos.MutableBlockPos pMatablePos) {
+  public static boolean canPlaceOre(BlockState pState, Function<BlockPos, BlockState> pAdjacentStateAccessor, RandomSource pRandom, OreConfiguration pConfig, OreConfiguration.TargetBlockState pTargetState, BlockPos.MutableBlockPos pMatablePos) {
     if (!pTargetState.target.test(pState, pRandom)) {
       return false;
     } else if (shouldSkipAirCheck(pRandom, pConfig.discardChanceOnAirExposure)) {
@@ -174,7 +174,7 @@ public class DebugOreFeature extends OreFeature {
     }
   }
 
-  protected static boolean shouldSkipAirCheck(Random pRandom, float pChance) {
+  protected static boolean shouldSkipAirCheck(RandomSource pRandom, float pChance) {
     if (pChance <= 0.0F) {
       return true;
     } else if (pChance >= 1.0F) {

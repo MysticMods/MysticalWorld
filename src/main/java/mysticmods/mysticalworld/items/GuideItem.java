@@ -3,7 +3,6 @@ package mysticmods.mysticalworld.items;
 import mysticmods.mysticalworld.MysticalWorld;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -24,7 +23,7 @@ import java.util.List;
 
 @SuppressWarnings("NullableProblems")
 public class GuideItem extends Item {
-  private static final ResourceLocation ENCYCLOPEDIA = new ResourceLocation(MysticalWorld.MODID, "world_guide");
+  private static final ResourceLocation ENCYCLOPEDIA = MysticalWorld.rl("world_guide");
 
   public GuideItem(Item.Properties properties) {
     super(properties);
@@ -37,7 +36,7 @@ public class GuideItem extends Item {
   @Override
   public Component getName(ItemStack stack) {
     Book book = getBook();
-    return (book != null ? new TranslatableComponent(book.name) : super.getName(stack));
+    return (book != null ? Component.translatable(book.name) : super.getName(stack));
   }
 
   @Override

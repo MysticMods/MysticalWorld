@@ -42,7 +42,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.common.Tags;
-import net.minecraftforge.registries.IForgeRegistryEntry;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import noobanidus.libs.noobutil.block.BaseBlocks;
 import noobanidus.libs.noobutil.block.WaterloggedBlock;
@@ -69,17 +69,17 @@ public class ModBlocks {
   private static final NonNullUnaryOperator<Block.Properties> ORE_PROPERTIES = o -> BlockBehaviour.Properties.copy(Blocks.IRON_ORE);
   private static final NonNullUnaryOperator<Block.Properties> DEEPSLATE_ORE_PROPERTIES = o -> BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE);
 
-  private static <T extends IForgeRegistryEntry<?>> String boneName(T block) {
-    String[] init = Objects.requireNonNull(block.getRegistryName()).getPath().split("_");
+  private static <T extends Item> String boneName(T block) {
+    String[] init = Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(block)).getPath().split("_");
     return init[0] + "_" + init[1] + init[2];
   }
 
   public static <T extends Item> void boneModel(DataGenContext<Item, T> ctx, RegistrateItemModelProvider p) {
-    p.withExistingParent(name(ctx.getEntry()), new ResourceLocation(MysticalWorld.MODID, "block/" + boneName(ctx.get())));
+    p.withExistingParent(name(ctx.getEntry()), MysticalWorld.rl("block/" + boneName(ctx.get())));
   }
 
-  private static <T extends IForgeRegistryEntry<?>> String name(T block) {
-    return Objects.requireNonNull(block.getRegistryName()).getPath();
+  private static <T extends Item> String name(T block) {
+    return Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(block)).getPath();
   }
 
   public static NonNullFunction<Block.Properties, StairBlock> stairsBlock(RegistryEntry<? extends Block> block) {
@@ -164,7 +164,7 @@ public class ModBlocks {
     return (ctx, p) -> ctx.add(p, RegistrateBlockLootTables.createOreDrop(p, drops.get()));
   }
 
-  public static BlockEntry<OreBlock> GRANITE_QUARTZ_ORE = MysticalWorld.REGISTRATE.block("granite_quartz_ore", (p) -> new OreBlock(p, UniformInt.of(2, 5)))
+  public static BlockEntry<DropExperienceBlock> GRANITE_QUARTZ_ORE = MysticalWorld.REGISTRATE.block("granite_quartz_ore", (p) -> new DropExperienceBlock(p, UniformInt.of(2, 5)))
       .properties(ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -175,7 +175,7 @@ public class ModBlocks {
       .loot(oreLoot(() -> Items.QUARTZ))
       .register();
 
-  public static BlockEntry<OreBlock> TIN_ORE = MysticalWorld.REGISTRATE.block("tin_ore", OreBlock::new)
+  public static BlockEntry<DropExperienceBlock> TIN_ORE = MysticalWorld.REGISTRATE.block("tin_ore", DropExperienceBlock::new)
       .properties(ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -186,7 +186,7 @@ public class ModBlocks {
       .loot(oreLoot(ModItems.RAW_TIN))
       .register();
 
-  public static BlockEntry<OreBlock> DEEPSLATE_TIN_ORE = MysticalWorld.REGISTRATE.block("deepslate_tin_ore", OreBlock::new)
+  public static BlockEntry<DropExperienceBlock> DEEPSLATE_TIN_ORE = MysticalWorld.REGISTRATE.block("deepslate_tin_ore", DropExperienceBlock::new)
       .properties(DEEPSLATE_ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -197,7 +197,7 @@ public class ModBlocks {
       .loot(oreLoot(ModItems.RAW_TIN))
       .register();
 
-  public static BlockEntry<OreBlock> LEAD_ORE = MysticalWorld.REGISTRATE.block("lead_ore", OreBlock::new)
+  public static BlockEntry<DropExperienceBlock> LEAD_ORE = MysticalWorld.REGISTRATE.block("lead_ore", DropExperienceBlock::new)
       .properties(ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -208,7 +208,7 @@ public class ModBlocks {
       .loot(oreLoot(ModItems.RAW_LEAD))
       .register();
 
-  public static BlockEntry<OreBlock> DEEPSLATE_LEAD_ORE = MysticalWorld.REGISTRATE.block("deepslate_lead_ore", OreBlock::new)
+  public static BlockEntry<DropExperienceBlock> DEEPSLATE_LEAD_ORE = MysticalWorld.REGISTRATE.block("deepslate_lead_ore", DropExperienceBlock::new)
       .properties(DEEPSLATE_ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -219,7 +219,7 @@ public class ModBlocks {
       .loot(oreLoot(ModItems.RAW_LEAD))
       .register();
 
-  public static BlockEntry<OreBlock> SILVER_ORE = MysticalWorld.REGISTRATE.block("silver_ore", OreBlock::new)
+  public static BlockEntry<DropExperienceBlock> SILVER_ORE = MysticalWorld.REGISTRATE.block("silver_ore", DropExperienceBlock::new)
       .properties(ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -230,7 +230,7 @@ public class ModBlocks {
       .loot(oreLoot(ModItems.RAW_SILVER))
       .register();
 
-  public static BlockEntry<OreBlock> DEEPSLATE_SILVER_ORE = MysticalWorld.REGISTRATE.block("deepslate_silver_ore", OreBlock::new)
+  public static BlockEntry<DropExperienceBlock> DEEPSLATE_SILVER_ORE = MysticalWorld.REGISTRATE.block("deepslate_silver_ore", DropExperienceBlock::new)
       .properties(DEEPSLATE_ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -241,7 +241,7 @@ public class ModBlocks {
       .loot(oreLoot(ModItems.RAW_SILVER))
       .register();
 
-  public static BlockEntry<OreBlock> SAPPHIRE_ORE = MysticalWorld.REGISTRATE.block("sapphire_ore", (p) -> new OreBlock(p, UniformInt.of(3, 7)))
+  public static BlockEntry<DropExperienceBlock> SAPPHIRE_ORE = MysticalWorld.REGISTRATE.block("sapphire_ore", (p) -> new DropExperienceBlock(p, UniformInt.of(3, 7)))
       .properties(ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -252,7 +252,7 @@ public class ModBlocks {
       .loot(oreLoot(ModItems.SAPPHIRE_GEM))
       .register();
 
-  public static BlockEntry<OreBlock> DEEPSLATE_SAPPHIRE_ORE = MysticalWorld.REGISTRATE.block("deepslate_sapphire_ore", (p) -> new OreBlock(p, UniformInt.of(3, 7)))
+  public static BlockEntry<DropExperienceBlock> DEEPSLATE_SAPPHIRE_ORE = MysticalWorld.REGISTRATE.block("deepslate_sapphire_ore", (p) -> new DropExperienceBlock(p, UniformInt.of(3, 7)))
       .properties(DEEPSLATE_ORE_PROPERTIES)
       .item()
       .model(ItemModelGenerator::itemModel)
@@ -360,46 +360,46 @@ public class ModBlocks {
             .requires(Blocks.RED_MUSHROOM_BLOCK)
             .unlockedBy("has_vanilla_red_mushroom", RegistrateRecipeProvider.has(Blocks.RED_MUSHROOM_BLOCK))
             .group("crafting")
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "full_red_mushroom_block_from_red_mushroom"));
+            .save(p, MysticalWorld.rl("full_red_mushroom_block_from_red_mushroom"));
         ShapelessRecipeBuilder.shapeless(Blocks.RED_MUSHROOM_BLOCK, 1)
             .requires(ModBlocks.RED_MUSHROOM_FULL.get())
             .unlockedBy("has_full_red_mushroom_block", RegistrateRecipeProvider.has(ModBlocks.RED_MUSHROOM_FULL.get()))
             .group("crafting")
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "vanilla_red_mushroom_block_from_full_red_mushroom_block"));
+            .save(p, MysticalWorld.rl("vanilla_red_mushroom_block_from_full_red_mushroom_block"));
         ShapedRecipeBuilder.shaped(Blocks.RED_MUSHROOM_BLOCK, 1)
             .pattern("XX")
             .pattern("XX")
             .define('X', Items.RED_MUSHROOM)
             .group("crafting")
             .unlockedBy("has_red_mushroom", RegistrateRecipeProvider.has(Items.RED_MUSHROOM))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "red_mushroom_block_from_mushrooms"));
+            .save(p, MysticalWorld.rl("red_mushroom_block_from_mushrooms"));
         ShapedRecipeBuilder.shaped(Blocks.BROWN_MUSHROOM_BLOCK, 1)
             .pattern("XX")
             .pattern("XX")
             .define('X', Items.BROWN_MUSHROOM)
             .unlockedBy("has_brown_mushroom", RegistrateRecipeProvider.has(Items.BROWN_MUSHROOM))
             .group("crafting")
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "brown_mushroom_block_from_mushrooms"));
+            .save(p, MysticalWorld.rl("brown_mushroom_block_from_mushrooms"));
         ShapelessRecipeBuilder.shapeless(ModBlocks.BROWN_MUSHROOM_FULL.get(), 1)
             .requires(Blocks.BROWN_MUSHROOM_BLOCK)
             .group("crafting")
             .unlockedBy("has_vanilla_brown_mushroom", RegistrateRecipeProvider.has(Blocks.BROWN_MUSHROOM_BLOCK))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "full_brown_mushroom_block_from_brown_mushroom"));
+            .save(p, MysticalWorld.rl("full_brown_mushroom_block_from_brown_mushroom"));
         ShapelessRecipeBuilder.shapeless(Blocks.BROWN_MUSHROOM_BLOCK, 1)
             .requires(ModBlocks.BROWN_MUSHROOM_FULL.get())
             .unlockedBy("has_full_brown_mushroom_block", RegistrateRecipeProvider.has(ModBlocks.BROWN_MUSHROOM_FULL.get()))
             .group("crafting")
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "vanilla_brown_mushroom_block_from_full_brown_mushroom_block"));
+            .save(p, MysticalWorld.rl("vanilla_brown_mushroom_block_from_full_brown_mushroom_block"));
         ShapelessRecipeBuilder.shapeless(ModBlocks.STEM_MUSHROOM_FULL.get(), 1)
             .requires(Blocks.MUSHROOM_STEM)
             .unlockedBy("has_vanilla_stem_mushroom", RegistrateRecipeProvider.has(Blocks.MUSHROOM_STEM))
             .group("crafting")
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "full_stem_mushroom_block_from_stem_mushroom"));
+            .save(p, MysticalWorld.rl("full_stem_mushroom_block_from_stem_mushroom"));
         ShapelessRecipeBuilder.shapeless(Blocks.MUSHROOM_STEM, 1)
             .requires(ModBlocks.STEM_MUSHROOM_FULL.get())
             .unlockedBy("has_full_stem_mushroom_block", RegistrateRecipeProvider.has(ModBlocks.STEM_MUSHROOM_FULL.get()))
             .group("crafting")
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "vanilla_stem_mushroom_block_from_full_stem_mushroom_block"));
+            .save(p, MysticalWorld.rl("vanilla_stem_mushroom_block_from_full_stem_mushroom_block"));
       })
       .tag(BlockTags.MINEABLE_WITH_AXE)
       .register();
@@ -557,14 +557,14 @@ public class ModBlocks {
   public static BlockEntry<CharredLogBlock> CHARRED_WOOD = MysticalWorld.REGISTRATE.block("charred_wood", (o) -> new CharredLogBlock(o, true))
       .properties(WOOD_PROPS)
       .tag(BlockTags.LOGS)
-      .blockstate((ctx, p) -> p.simpleBlock(ctx.getEntry(), p.models().cubeAll(ctx.getEntry().getRegistryName().getPath(), p.blockTexture(ModBlocks.CHARRED_LOG.get()))))
+      .blockstate((ctx, p) -> p.simpleBlock(ctx.getEntry(), p.models().cubeAll(ForgeRegistries.BLOCKS.getKey(ctx.getEntry()).getPath(), p.blockTexture(ModBlocks.CHARRED_LOG.get()))))
       .item()
       .tag(ItemTags.LOGS)
       .model(ItemModelGenerator::itemModel)
       .build()
       .recipe((ctx, p) -> {
         DataIngredient log = DataIngredient.items(ModBlocks.CHARRED_LOG.get());
-        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 3).requires(log).requires(log).requires(log).requires(log).unlockedBy("has_charred_log", RegistrateRecipeProvider.has(ModBlocks.CHARRED_LOG.get())).save(p, new ResourceLocation("mysticalworld", "charred_wood_from_logs"));
+        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 3).requires(log).requires(log).requires(log).requires(log).unlockedBy("has_charred_log", RegistrateRecipeProvider.has(ModBlocks.CHARRED_LOG.get())).save(p, MysticalWorld.rl("charred_wood_from_logs"));
       })
       .tag(BlockTags.MINEABLE_WITH_AXE)
       .register();
@@ -583,14 +583,14 @@ public class ModBlocks {
   public static BlockEntry<RotatedPillarBlock> STRIPPED_CHARRED_WOOD = MysticalWorld.REGISTRATE.log("stripped_charred_wood")
       .properties(WOOD_PROPS)
       .tag(BlockTags.LOGS)
-      .blockstate((ctx, p) -> p.simpleBlock(ctx.getEntry(), p.models().cubeAll(Objects.requireNonNull(ctx.getEntry().getRegistryName()).getPath(), p.blockTexture(ModBlocks.STRIPPED_CHARRED_LOG.get()))))
+      .blockstate((ctx, p) -> p.simpleBlock(ctx.getEntry(), p.models().cubeAll(Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(ctx.getEntry())).getPath(), p.blockTexture(ModBlocks.STRIPPED_CHARRED_LOG.get()))))
       .item()
       .tag(ItemTags.LOGS)
       .model(ItemModelGenerator::itemModel)
       .build()
       .recipe((ctx, p) -> {
         DataIngredient log = DataIngredient.items(ModBlocks.STRIPPED_CHARRED_LOG.get());
-        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 3).requires(log).requires(log).requires(log).requires(log).unlockedBy("has_stripped_charred_log", RegistrateRecipeProvider.has(ModBlocks.STRIPPED_CHARRED_LOG.get())).save(p, new ResourceLocation("mysticalworld", "stripped_charred_wood_from_logs"));
+        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 3).requires(log).requires(log).requires(log).requires(log).unlockedBy("has_stripped_charred_log", RegistrateRecipeProvider.has(ModBlocks.STRIPPED_CHARRED_LOG.get())).save(p, MysticalWorld.rl("stripped_charred_wood_from_logs"));
       })
       .tag(BlockTags.MINEABLE_WITH_AXE)
       .register();
@@ -2992,7 +2992,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/bone_pile1"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/bone_pile1"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .lang("Bone Pile")
@@ -3007,7 +3007,7 @@ public class ModBlocks {
             .define('B', Tags.Items.BONES)
             .unlockedBy("has_bones", RegistrateRecipeProvider.has(Tags.Items.BONES))
             .save(p);
-        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 1).requires(ModBlocks.BONE_PILE_4.get()).unlockedBy("has_bone_pile_4", RegistrateRecipeProvider.has(ModBlocks.BONE_PILE_4.get())).save(p, new ResourceLocation(MysticalWorld.MODID, "bone_pile_1_from_bone_pile_4"));
+        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 1).requires(ModBlocks.BONE_PILE_4.get()).unlockedBy("has_bone_pile_4", RegistrateRecipeProvider.has(ModBlocks.BONE_PILE_4.get())).save(p, MysticalWorld.rl("bone_pile_1_from_bone_pile_4"));
       })
       .loot(boneLoot())
       .tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -3018,7 +3018,7 @@ public class ModBlocks {
       .lang("Bone Pile")
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/bone_pile2"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/bone_pile2"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .item()
@@ -3034,7 +3034,7 @@ public class ModBlocks {
       .lang("Bone Pile")
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/bone_pile3"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/bone_pile3"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .item()
@@ -3050,7 +3050,7 @@ public class ModBlocks {
       .lang("Bone Pile")
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/bone_pile4"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/bone_pile4"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .item()
@@ -3065,7 +3065,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/skeleton_bottom1"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/skeleton_bottom1"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .lang("Skeletal Remains")
@@ -3080,7 +3080,7 @@ public class ModBlocks {
             .define('B', Tags.Items.BONES)
             .unlockedBy("has_bones", RegistrateRecipeProvider.has(Tags.Items.BONES))
             .save(p);
-        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 1).requires(ModBlocks.SKELETON_BOTTOM_3.get()).unlockedBy("has_skeleton_bottom_3", RegistrateRecipeProvider.has(ModBlocks.SKELETON_BOTTOM_3.get())).save(p, new ResourceLocation(MysticalWorld.MODID, "skeleton_bottom_1_from_skeleton_bottom_4"));
+        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 1).requires(ModBlocks.SKELETON_BOTTOM_3.get()).unlockedBy("has_skeleton_bottom_3", RegistrateRecipeProvider.has(ModBlocks.SKELETON_BOTTOM_3.get())).save(p, MysticalWorld.rl("skeleton_bottom_1_from_skeleton_bottom_4"));
       })
       .loot(boneLoot())
       .tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -3090,7 +3090,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/skeleton_bottom2"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/skeleton_bottom2"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .lang("Skeletal Remains")
@@ -3108,7 +3108,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/skeleton_bottom3"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/skeleton_bottom3"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .lang("Skeletal Remains")
@@ -3126,7 +3126,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/skeleton_top1"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/skeleton_top1"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .lang("Skeletal Remains")
@@ -3141,7 +3141,7 @@ public class ModBlocks {
             .define('B', Tags.Items.BONES)
             .unlockedBy("has_bones", RegistrateRecipeProvider.has(Tags.Items.BONES))
             .save(p);
-        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 1).requires(ModBlocks.SKELETON_TOP_4.get()).unlockedBy("has_skeleton_top_4", RegistrateRecipeProvider.has(ModBlocks.SKELETON_TOP_4.get())).save(p, new ResourceLocation(MysticalWorld.MODID, "skeleton_top_1_from_skeleton_top_4"));
+        ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 1).requires(ModBlocks.SKELETON_TOP_4.get()).unlockedBy("has_skeleton_top_4", RegistrateRecipeProvider.has(ModBlocks.SKELETON_TOP_4.get())).save(p, MysticalWorld.rl("skeleton_top_1_from_skeleton_top_4"));
       })
       .loot(boneLoot())
       .tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -3151,7 +3151,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/skeleton_top2"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/skeleton_top2"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .lang("Skeletal Remains")
@@ -3169,7 +3169,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/skeleton_top3"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/skeleton_top3"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
           )
       )
       .lang("Skeletal Remains")
@@ -3187,7 +3187,7 @@ public class ModBlocks {
       .properties(BONE_PROPS)
       .blockstate((ctx, p) ->
           p.getVariantBuilder(ctx.getEntry()).forAllStates((state) ->
-              ConfiguredModel.builder().modelFile(p.models().getExistingFile(new ResourceLocation(MysticalWorld.MODID, "block/skeleton_top4"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
+              ConfiguredModel.builder().modelFile(p.models().getExistingFile(MysticalWorld.rl("block/skeleton_top4"))).rotationY((int) (state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build()
 
           )
       )
@@ -3212,7 +3212,7 @@ public class ModBlocks {
       .tag(MWTags.Blocks.STONEPETAL, BlockTags.MINEABLE_WITH_HOE)
       .recipe((ctx, p) -> {
         DataIngredient a = DataIngredient.items(ModBlocks.STONEPETAL.get());
-        ShapelessRecipeBuilder.shapeless(Items.GRAY_DYE, 4).requires(ctx.getEntry()).unlockedBy("has_stonepetal", a.getCritereon(p)).save(p, new ResourceLocation(MysticalWorld.MODID, "gray_dye_from_stonepetal"));
+        ShapelessRecipeBuilder.shapeless(Items.GRAY_DYE, 4).requires(ctx.getEntry()).unlockedBy("has_stonepetal", a.getCritereon(p)).save(p, MysticalWorld.rl("gray_dye_from_stonepetal"));
       })
       .register();
 

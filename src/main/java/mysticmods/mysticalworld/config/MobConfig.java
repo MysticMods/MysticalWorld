@@ -1,7 +1,6 @@
 package mysticmods.mysticalworld.config;
 
 import net.minecraft.world.entity.MobCategory;
-import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.List;
@@ -15,33 +14,23 @@ public class MobConfig extends AbstractConfig {
   protected int min;
   protected int max;
   protected List<String> biomes;
-  protected BiomeDictionary.Type restriction;
 
   protected ForgeConfigSpec.IntValue configChance;
   protected ForgeConfigSpec.IntValue configMin;
   protected ForgeConfigSpec.IntValue configMax;
   protected ForgeConfigSpec.ConfigValue<String> configBiomes;
 
-  public MobConfig(String name, int chance, int min, int max, List<String> biomes) {
-    this(name, chance, min, max, biomes, BiomeDictionary.Type.OVERWORLD);
-  }
-
   public MobCategory getClassification() {
     return MobCategory.CREATURE;
   }
 
-  public MobConfig(String name, int chance, int min, int max, List<String> biomes, BiomeDictionary.Type restriction) {
+  public MobConfig(String name, int chance, int min, int max, List<String> biomes) {
     super();
     this.name = name;
     this.chance = chance;
     this.min = min;
     this.max = max;
     this.biomes = biomes;
-    this.restriction = restriction;
-  }
-
-  public BiomeDictionary.Type getRestriction() {
-    return restriction;
   }
 
   public int getChance() {
@@ -54,15 +43,6 @@ public class MobConfig extends AbstractConfig {
 
   public int getMax() {
     return configMax.get();
-  }
-
-  private List<BiomeDictionary.Type> cachedBiomes = null;
-
-  public List<BiomeDictionary.Type> getBiomes() {
-    if (cachedBiomes == null) {
-      cachedBiomes = Stream.of(configBiomes.get().split(",")).map(BiomeDictionary.Type::getType).collect(Collectors.toList());
-    }
-    return cachedBiomes;
   }
 
   public boolean shouldRegister() {
@@ -100,6 +80,5 @@ public class MobConfig extends AbstractConfig {
 
   @Override
   public void reset() {
-    cachedBiomes = null;
   }
 }

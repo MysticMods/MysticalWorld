@@ -15,8 +15,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
 public class LayerLava extends RenderLayer<LavaCatEntity, LavaCatModel<LavaCatEntity>> {
-  private static final ResourceLocation MAGMA_TEXTURE = new ResourceLocation(MysticalWorld.MODID, "textures/entity/magma_cat_magma.png");
-  private static final ResourceLocation OBSIDIAN_TEXTURE = new ResourceLocation(MysticalWorld.MODID, "textures/entity/magma_cat_obsidian.png");
+  private static final ResourceLocation MAGMA_TEXTURE = MysticalWorld.rl("textures/entity/magma_cat_magma.png");
+  private static final ResourceLocation OBSIDIAN_TEXTURE = MysticalWorld.rl("textures/entity/magma_cat_obsidian.png");
 
   private final LavaCatModel<LavaCatEntity> mainModel;
 

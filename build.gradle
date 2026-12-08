@@ -6,6 +6,8 @@ apply plugin: 'java'
 apply plugin: 'eclipse'
 apply from: 'gradle/property_helper.gradle'
 apply from: 'gradle/property_loader.gradle'
+// Not part of the gradle/ modules: a one-off helper for Forge's 1.19 class renames.
+// Run its remap task once while porting, then remove this line.
 apply from: 'https://raw.githubusercontent.com/SizableShrimp/Forge-Class-Remapper/main/classremapper.gradle'
 
 // Load mod related properties
@@ -43,6 +45,7 @@ apply from: 'gradle/worldstripper.gradle'
 apply from: 'gradle/mana_and_artifice.gradle'
 apply from: 'gradle/mysticalworld.gradle'
 apply from: 'gradle/patchouli.gradle'
+apply from: 'gradle/particleslib.gradle'
 apply from: 'gradle/shadow.gradle'
 apply from: 'gradle/stables.gradle'
 apply from: 'gradle/top.gradle'

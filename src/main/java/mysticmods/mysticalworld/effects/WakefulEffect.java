@@ -2,9 +2,9 @@ package mysticmods.mysticalworld.effects;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -21,7 +21,7 @@ public class WakefulEffect extends InstantenousMobEffect {
     if (entity instanceof Player) {
       Player player = (Player) entity;
       player.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
-      player.sendMessage(new TranslatableComponent("message.dandelion_cordial").setStyle(Style.EMPTY.withColor(TextColor.fromLegacyFormat(ChatFormatting.YELLOW))), Util.NIL_UUID);
+      player.displayClientMessage(Component.translatable("message.dandelion_cordial").setStyle(Style.EMPTY.withColor(TextColor.fromLegacyFormat(ChatFormatting.YELLOW))), false);
     }
   }
 }

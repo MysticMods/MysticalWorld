@@ -6,11 +6,11 @@ import mysticmods.mysticalworld.effects.SimpleEffect;
 import mysticmods.mysticalworld.effects.SlowRegenerationEffect;
 import mysticmods.mysticalworld.effects.WakefulEffect;
 import mysticmods.mysticalworld.potions.SupplierPotion;
+import net.minecraft.core.Registry;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.alchemy.Potion;
 
 public class ModEffects {
   public static final RegistryEntry<WakefulEffect> WAKEFUL = MysticalWorld.REGISTRATE.effect("wakeful", WakefulEffect::new).register();
@@ -19,7 +19,7 @@ public class ModEffects {
       .lang("Serendipity")
       .register();
 
-  public static final RegistryEntry<SupplierPotion> SERENDIPITY_POTION = MysticalWorld.REGISTRATE.simple("serendipity", Potion.class, () -> new SupplierPotion(() -> new MobEffectInstance(ModEffects.SERENDIPITY.get(), 2 * 20 * 60, 2)));
+  public static final RegistryEntry<SupplierPotion> SERENDIPITY_POTION = MysticalWorld.REGISTRATE.simple("serendipity", Registry.POTION_REGISTRY, () -> new SupplierPotion(() -> new MobEffectInstance(ModEffects.SERENDIPITY.get(), 2 * 20 * 60, 2)));
 
   public static void load() {
   }

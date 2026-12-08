@@ -26,8 +26,8 @@ import net.minecraftforge.network.PacketDistributor;
 public class ShoulderHandler {
   @SubscribeEvent
   public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-    Player player = event.getPlayer();
-    Level world = event.getWorld();
+    Player player = event.getEntity();
+    Level world = event.getLevel();
     if (!world.isEmptyBlock(event.getPos().above())) {
       return;
     }
@@ -62,7 +62,7 @@ public class ShoulderHandler {
 
   @SubscribeEvent
   public static void onDeath(LivingDeathEvent event) {
-    LivingEntity living = event.getEntityLiving();
+    LivingEntity living = event.getEntity();
     if (living instanceof Player player) {
       Level world = player.level;
       LazyOptional<IPlayerShoulderCapability> laycap = player.getCapability(Capabilities.PLAYER_SHOULDER, null);

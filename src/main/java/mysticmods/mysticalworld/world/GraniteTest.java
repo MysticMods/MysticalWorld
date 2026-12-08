@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 public class GraniteTest extends TagMatchTest {
   private static final GraniteTest INSTANCE = new GraniteTest();
@@ -20,7 +20,7 @@ public class GraniteTest extends TagMatchTest {
   }
 
   @Override
-  public boolean test(BlockState pState, Random pRandom) {
+  public boolean test(BlockState pState, RandomSource pRandom) {
     return super.test(pState, pRandom);
   }
 

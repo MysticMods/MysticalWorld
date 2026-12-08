@@ -161,7 +161,7 @@ public class BeetleModel extends ShoulderRidingModel<BeetleEntity> {
 
   @Override
   public ResourceLocation getTexture(ModelState state) {
-    return new ResourceLocation(MysticalWorld.MODID + ":textures/entity/beetle_blue.png");
+    return MysticalWorld.rl("textures/entity/beetle_blue.png");
   }
 
   private void setRotateAngle(@Nonnull ModelPart modelRenderer, float x, float y, float z) {

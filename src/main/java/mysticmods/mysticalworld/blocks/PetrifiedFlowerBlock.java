@@ -20,7 +20,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.Tags;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 @SuppressWarnings("deprecation")
 public class PetrifiedFlowerBlock extends FlowerBlock {
@@ -35,7 +35,7 @@ public class PetrifiedFlowerBlock extends FlowerBlock {
 
   @Override
   @OnlyIn(Dist.CLIENT)
-  public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, Random rand) {
+  public void animateTick(BlockState stateIn, Level worldIn, BlockPos pos, RandomSource rand) {
     VoxelShape voxelshape = this.getShape(stateIn, worldIn, pos, CollisionContext.empty());
     Vec3 vector3d = voxelshape.bounds().getCenter();
     double d0 = (double) pos.getX() + vector3d.x;

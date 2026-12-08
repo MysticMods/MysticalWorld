@@ -1,6 +1,7 @@
 package mysticmods.mysticalworld.recipe;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -42,7 +43,7 @@ public interface IDamageRecipe {
 
       if (damageIngredient.test(current)) {
         current = current.copy();
-        if (current.hurt(damageAmount, MathUtil.rand, null)) {
+        if (current.hurt(damageAmount, RandomSource.create(), null)) {
           current.setCount(0);
         }
         if (!current.isEmpty()) {

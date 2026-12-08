@@ -27,7 +27,7 @@ import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.event.ForgeEventFactory;
 
 import javax.annotation.Nullable;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 public class HellSproutEntity extends Animal {
   public static ItemStack netherWart = new ItemStack(Items.NETHER_WART);
@@ -121,7 +121,7 @@ public class HellSproutEntity extends Animal {
 
     @Override
     public void start() {
-      Random random = getRandom();
+      RandomSource random = getRandom();
       BlockPos pos = new BlockPos(getX(), Math.round(getY()), getZ());
       BlockState netherCrop = Blocks.NETHER_WART.defaultBlockState().setValue(NetherWartBlock.AGE, random.nextInt(3) + random.nextInt(5) == 0 ? 1 : 0);
 

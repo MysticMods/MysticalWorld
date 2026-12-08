@@ -49,7 +49,7 @@ public class MWTags {
     public static TagKey<Block> SUPPORTS_LAVA_CAT_SPAWN = modTag("supports_lava_cat_spawn");
 
     static TagKey<Block> modTag(String name) {
-      return BlockTags.create(new ResourceLocation(MysticalWorld.MODID, name));
+      return BlockTags.create(MysticalWorld.rl(name));
     }
 
     static TagKey<Block> compatTag(String name) {
@@ -136,7 +136,7 @@ public class MWTags {
     public static TagKey<Item> OWL_FOOD = modTag("owl_food");
 
     static TagKey<Item> modTag(String name) {
-      return ItemTags.create(new ResourceLocation(MysticalWorld.MODID, name));
+      return ItemTags.create(MysticalWorld.rl(name));
     }
 
     static TagKey<Item> compatTag(String name) {
@@ -148,7 +148,7 @@ public class MWTags {
     public static TagKey<Potion> RANDOM_BLACKLIST = compatTag("random_potion_blacklist");
 
     static TagKey<Potion> modTag(String name) {
-      return TagKey.create(Registry.POTION_REGISTRY, new ResourceLocation(MysticalWorld.MODID, name));
+      return TagKey.create(Registry.POTION_REGISTRY, MysticalWorld.rl(name));
     }
 
     static TagKey<Potion> compatTag(String name) {
@@ -163,7 +163,7 @@ public class MWTags {
     public static TagKey<Biome> HAS_DESERT_HUT = modTag("has_structure/desert_hut");
 
     static TagKey<Biome> modTag(String name) {
-      return TagKey.create(Registry.BIOME_REGISTRY, new ResourceLocation(MysticalWorld.MODID, name));
+      return TagKey.create(Registry.BIOME_REGISTRY, MysticalWorld.rl(name));
     }
 
     static TagKey<Biome> compatTag(String name) {

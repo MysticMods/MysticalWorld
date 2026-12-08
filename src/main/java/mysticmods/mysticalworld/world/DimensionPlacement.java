@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -32,7 +32,7 @@ public class DimensionPlacement extends PlacementFilter {
   }
 
   @Override
-  protected boolean shouldPlace(PlacementContext p_191835_, Random p_191836_, BlockPos p_191837_) {
+  protected boolean shouldPlace(PlacementContext p_191835_, RandomSource p_191836_, BlockPos p_191837_) {
     ServerLevel level = p_191835_.getLevel().getLevel();
     return dimensions.contains(level.dimension());
   }

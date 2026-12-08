@@ -33,9 +33,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyC
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -316,7 +314,7 @@ public class ModEntities {
     configMap.put(ModEntities.CLAM, ConfigManager.CLAM_CONFIG);
   }
 
-  public static void registerEntity(BiomeLoadingEvent event, Set<BiomeDictionary.Type> types) {
+/*  public static void registerEntity(BiomeLoadingEvent event, Set<BiomeDictionary.Type> types) {
     for (Map.Entry<RegistryEntry<? extends EntityType<?>>, MobConfig> entry : configMap.entrySet()) {
       MobConfig conf = entry.getValue();
       if (conf.shouldRegister()) {
@@ -333,7 +331,7 @@ public class ModEntities {
         }
       }
     }
-  }
+  }*/
 
   public static void registerEntities() {
     SpawnPlacements.register(DEER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);

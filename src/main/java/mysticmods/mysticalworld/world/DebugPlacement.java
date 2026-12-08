@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 public class DebugPlacement extends PlacementFilter {
   private static final DebugPlacement INSTANCE = new DebugPlacement();
@@ -17,7 +17,7 @@ public class DebugPlacement extends PlacementFilter {
   }
 
   @Override
-  protected boolean shouldPlace(PlacementContext p_191835_, Random p_191836_, BlockPos p_191837_) {
+  protected boolean shouldPlace(PlacementContext p_191835_, RandomSource p_191836_, BlockPos p_191837_) {
     return true;
   }
 

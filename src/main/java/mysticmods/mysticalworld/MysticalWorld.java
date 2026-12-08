@@ -5,6 +5,7 @@ import mysticmods.mysticalworld.api.Capabilities;
 import mysticmods.mysticalworld.config.ConfigManager;
 import mysticmods.mysticalworld.init.*;
 import mysticmods.mysticalworld.integration.DTIntegration;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.PlantType;
@@ -36,6 +37,10 @@ public class MysticalWorld {
       return new ItemStack(ModBlocks.SAPPHIRE_BLOCK.get());
     }
   };
+
+  public static ResourceLocation rl(String path) {
+    return ResourceLocation.fromNamespaceAndPath(MODID, path);
+  }
 
   public MysticalWorld() {
     ModData.setIdAndIdentifier(MODID, "MysticalWorld");

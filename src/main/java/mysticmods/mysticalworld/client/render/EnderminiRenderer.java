@@ -19,14 +19,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.model.data.EmptyModelData;
+import net.minecraftforge.client.model.data.ModelData;
 
 import javax.annotation.Nonnull;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 public class EnderminiRenderer extends MobRenderer<EnderminiEntity, EnderminiModel<EnderminiEntity>> {
-  private static final ResourceLocation ENDERMINI_TEXTURES = new ResourceLocation(MysticalWorld.MODID, "textures/entity/endermini.png");
-  private final Random rnd = new Random();
+  private static final ResourceLocation ENDERMINI_TEXTURES = MysticalWorld.rl("textures/entity/endermini.png");
+  private final RandomSource rnd = RandomSource.create();
 
   public EnderminiRenderer(EntityRendererProvider.Context context) {
     super(context, new EnderminiModel<>(context.bakeLayer(ModelHolder.ENDERMINI)), 0.35f);
@@ -78,14 +78,14 @@ public class EnderminiRenderer extends MobRenderer<EnderminiEntity, EnderminiMod
         pMatrixStack.translate(0.25D, 0.1875D, 0.25D);
         pMatrixStack.scale(-0.5F, -0.5F, 0.5F);
         pMatrixStack.mulPose(Vector3f.YP.rotationDegrees(90.0F));
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(blockstate, pMatrixStack, pBuffer, pPackedLight, OverlayTexture.NO_OVERLAY, EmptyModelData.INSTANCE);
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(blockstate, pMatrixStack, pBuffer, pPackedLight, OverlayTexture.NO_OVERLAY);
         pMatrixStack.popPose();
       }
     }
   }
 
   public static class EnderminiEyesLayer<T extends LivingEntity> extends EyesLayer<T, EnderminiModel<T>> {
-    private static final RenderType SKIN = RenderType.eyes(new ResourceLocation("textures/entity/enderman/enderman_eyes.png"));
+    private static final RenderType SKIN = RenderType.eyes(ResourceLocation.withDefaultNamespace("textures/entity/enderman/enderman_eyes.png"));
 
     public EnderminiEyesLayer(RenderLayerParent<T, EnderminiModel<T>> p_i50939_1_) {
       super(p_i50939_1_);

@@ -7,8 +7,8 @@ import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
 
 public class Capabilities {
-  public static final ResourceLocation ANIMAL_COOLDOWN_ID = new ResourceLocation(MysticalWorld.MODID, "animal_cooldown");
-  public static final ResourceLocation PLAYER_SHOULDER_ID = new ResourceLocation(MysticalWorld.MODID, "player_shoulder");
+  public static final ResourceLocation ANIMAL_COOLDOWN_ID = MysticalWorld.rl("animal_cooldown");
+  public static final ResourceLocation PLAYER_SHOULDER_ID = MysticalWorld.rl("player_shoulder");
 
   public static final Capability<IAnimalCooldownCapability> ANIMAL_COOLDOWN = CapabilityManager.get(new CapabilityToken<>() {
   });

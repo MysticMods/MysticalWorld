@@ -25,7 +25,7 @@ public class TooltipDrinkItem extends BaseItems.DrinkItem {
   public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
     super.appendHoverText(stack, worldIn, tooltip, flagIn);
 
-    tooltip.add(new TextComponent(""));
-    tooltip.add(new TranslatableComponent(translationKey).setStyle(Style.EMPTY.withColor(TextColor.fromLegacyFormat(ChatFormatting.YELLOW))));
+    tooltip.add(Component.literal(""));
+    tooltip.add(Component.translatable(translationKey).setStyle(Style.EMPTY.withColor(TextColor.fromLegacyFormat(ChatFormatting.YELLOW))));
   }
 }

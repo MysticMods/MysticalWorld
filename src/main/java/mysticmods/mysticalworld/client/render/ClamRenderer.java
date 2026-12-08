@@ -15,6 +15,6 @@ public class ClamRenderer extends MobRenderer<ClamEntity, ClamModel> {
 
   @Override
   public ResourceLocation getTextureLocation(ClamEntity pEntity) {
-    return new ResourceLocation(MysticalWorld.MODID, "textures/entity/clam.png");
+    return MysticalWorld.rl("textures/entity/clam.png");
   }
 }

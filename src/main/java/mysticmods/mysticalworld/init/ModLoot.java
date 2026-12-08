@@ -4,16 +4,15 @@ import mysticmods.mysticalworld.MysticalWorld;
 import mysticmods.mysticalworld.loot.conditions.*;
 import mysticmods.mysticalworld.loot.functions.RandomPotionFunction;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraftforge.registries.RegistryObject;
 import noobanidus.libs.noobutil.ingredient.ExcludingIngredient;
 
@@ -37,7 +36,9 @@ public class ModLoot {
   }
 
   @SubscribeEvent
-  public static void registerRecipes(RegistryEvent.Register<RecipeSerializer<?>> event) {
-    CraftingHelper.register(new ResourceLocation(MysticalWorld.MODID, "excluding_ingredient"), ExcludingIngredient.Serializer.INSTANCE);
+  public static void registerRecipes(RegisterEvent event) {
+    if (event.getRegistryKey().equals(ForgeRegistries.Keys.RECIPE_SERIALIZERS)) {
+      CraftingHelper.register(MysticalWorld.rl("excluding_ingredient"), ExcludingIngredient.Serializer.INSTANCE);
+    }
   }
 }

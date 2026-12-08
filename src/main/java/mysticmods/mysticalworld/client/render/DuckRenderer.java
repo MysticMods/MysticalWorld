@@ -24,7 +24,7 @@ public class DuckRenderer extends MobRenderer<DuckEntity, DuckModel> {
   @Override
   @Nonnull
   public ResourceLocation getTextureLocation(@Nonnull DuckEntity entity) {
-    return new ResourceLocation(MysticalWorld.MODID + ":textures/entity/duck.png");
+    return MysticalWorld.rl("textures/entity/duck.png");
   }
 
   @Override

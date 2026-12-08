@@ -1,26 +1,13 @@
 package mysticmods.mysticalworld.world;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.StructureFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.JigsawConfiguration;
-import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.PostPlacementProcessor;
-import net.minecraft.world.level.levelgen.structure.pieces.PieceGenerator;
-import net.minecraft.world.level.levelgen.structure.pieces.PieceGeneratorSupplier;
-import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Optional;
-
-public class MWStructure extends StructureFeature<JigsawConfiguration> {
+// TODO:
+public class MWStructure { //extends StructureFeature<JigsawConfiguration> {
 
   public MWStructure() {
-    super(JigsawConfiguration.CODEC, MWStructure::createPiecesGenerator, PostPlacementProcessor.NONE);
+    /*    super(JigsawConfiguration.CODEC, MWStructure::createPiecesGenerator, PostPlacementProcessor.NONE);*/
   }
 
-  @Override
+/*  @Override
   public GenerationStep.Decoration step() {
     return GenerationStep.Decoration.SURFACE_STRUCTURES;
   }
@@ -38,5 +25,5 @@ public class MWStructure extends StructureFeature<JigsawConfiguration> {
         false,
         false
     );
-  }
+  }*/
 }

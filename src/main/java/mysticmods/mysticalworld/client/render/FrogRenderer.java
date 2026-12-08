@@ -19,6 +19,6 @@ public class FrogRenderer extends MobRenderer<FrogEntity, FrogModel> {
   @Override
   @Nonnull
   public ResourceLocation getTextureLocation(@Nonnull FrogEntity entity) {
-    return new ResourceLocation(MysticalWorld.MODID + ":textures/entity/" + (entity.getId() % 2 == 0 ? "frog" : "toad") + ".png");
+    return MysticalWorld.rl("textures/entity/" + (entity.getId() % 2 == 0 ? "frog" : "toad") + ".png");
   }
 }

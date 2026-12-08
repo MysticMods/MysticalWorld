@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nonnull;
 
 public class LavaCatRenderer extends MobRenderer<LavaCatEntity, LavaCatModel<LavaCatEntity>> {
-  private static final ResourceLocation OBSIDIAN_KITTY = new ResourceLocation(MysticalWorld.MODID, "textures/entity/magma_cat_eyes.png");
+  private static final ResourceLocation OBSIDIAN_KITTY = MysticalWorld.rl("textures/entity/magma_cat_eyes.png");
 
   public LavaCatRenderer(@Nonnull EntityRendererProvider.Context context) {
     super(context, new LavaCatModel<>(context.bakeLayer(ModelHolder.LAVA_CAT)), 0.5f);

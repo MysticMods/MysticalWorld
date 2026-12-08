@@ -16,7 +16,7 @@ public class DamageHandler {
   @SubscribeEvent
   public static void onAttackDamage(LivingDamageEvent event) {
     DamageSource source = event.getSource();
-    LivingEntity target = event.getEntityLiving();
+    LivingEntity target = event.getEntity();
     if (target.isInvertedHealAndHarm()) {
       if (source != null) {
         Entity trueAttacker = source.getEntity();

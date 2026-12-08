@@ -7,7 +7,6 @@ import mysticmods.mysticalworld.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -40,7 +39,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 import javax.annotation.Nullable;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import java.util.UUID;
 
 @SuppressWarnings({"Duplicates", "NullableProblems", "unused"})
@@ -69,7 +68,7 @@ public class LavaCatEntity extends TamableAnimal {
     this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
   }
 
-  public static boolean placement(EntityType<? extends Animal> pAnimal, LevelAccessor worldIn, MobSpawnType reason, BlockPos blockpos, Random pRandom) {
+  public static boolean placement(EntityType<? extends Animal> pAnimal, LevelAccessor worldIn, MobSpawnType reason, BlockPos blockpos, RandomSource pRandom) {
     return worldIn.getBlockState(blockpos.below()).is(MWTags.Blocks.SUPPORTS_LAVA_CAT_SPAWN);
   }
 
@@ -346,9 +345,9 @@ public class LavaCatEntity extends TamableAnimal {
       return super.getName();
     } else {
       if (this.getIsLava()) {
-        return new TranslatableComponent("mysticalworld.entity.lava_cat");
+        return Component.translatable("mysticalworld.entity.lava_cat");
       } else {
-        return new TranslatableComponent("mysticalworld.entity.obsidian_cat");
+        return Component.translatable("mysticalworld.entity.obsidian_cat");
       }
     }
   }

@@ -28,10 +28,10 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class LootTableGenerator extends LootTableProvider {
-  private static final ResourceLocation HUT = new ResourceLocation(MysticalWorld.MODID, "hut");
-  private static final ResourceLocation BARROW = new ResourceLocation(MysticalWorld.MODID, "barrow");
-  private static final ResourceLocation BREWING = new ResourceLocation(MysticalWorld.MODID, "brewing");
-  private static final ResourceLocation HOUSE = new ResourceLocation(MysticalWorld.MODID, "sand_house");
+  private static final ResourceLocation HUT = MysticalWorld.rl("hut");
+  private static final ResourceLocation BARROW = MysticalWorld.rl("barrow");
+  private static final ResourceLocation BREWING = MysticalWorld.rl("brewing");
+  private static final ResourceLocation HOUSE = MysticalWorld.rl("sand_house");
 
   private final List<Pair<Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>>, LootContextParamSet>> tables = ImmutableList.of(Pair.of(ChestLootTables::new, LootContextParamSets.CHEST));
 

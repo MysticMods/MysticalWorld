@@ -42,16 +42,16 @@ public class ModItems {
       .register();
 
   public static RegistryEntry<Item> CARAPACE = MysticalWorld.REGISTRATE.item("carapace", Item::new)
-      .recipe((ctx, p) -> MysticalWorld.RECIPES.dye(ModItems.CARAPACE, Items.BLUE_DYE.delegate, 1, 2, p))
+      .recipe((ctx, p) -> MysticalWorld.RECIPES.dye(ModItems.CARAPACE, () -> Items.BLUE_DYE, 1, 2, p))
       .tag(MWTags.Items.CARAPACE)
       .register();
 
   public static RegistryEntry<Item> PELT = MysticalWorld.REGISTRATE.item("pelt", Item::new)
-      .recipe((ctx, p) -> MysticalWorld.RECIPES.singleItemUnfinished(ModItems.PELT, () -> Items.LEATHER, 1, 1).save(p, new ResourceLocation(MysticalWorld.MODID, "pelt_to_leather")))
+      .recipe((ctx, p) -> MysticalWorld.RECIPES.singleItemUnfinished(ModItems.PELT, () -> Items.LEATHER, 1, 1).save(p, MysticalWorld.rl("pelt_to_leather")))
       .register();
 
   public static RegistryEntry<Item> ANTLERS = MysticalWorld.REGISTRATE.item("antlers", Item::new)
-      .recipe((ctx, p) -> MysticalWorld.RECIPES.singleItemUnfinished(ModItems.ANTLERS, () -> Items.BONE_MEAL, 1, 9).save(p, new ResourceLocation(MysticalWorld.MODID, "antlers_to_bonemeal")))
+      .recipe((ctx, p) -> MysticalWorld.RECIPES.singleItemUnfinished(ModItems.ANTLERS, () -> Items.BONE_MEAL, 1, 9).save(p, MysticalWorld.rl("antlers_to_bonemeal")))
       .register();
 
   public static RegistryEntry<Item> GALL_APPLE = MysticalWorld.REGISTRATE.item("gall_apple", Item::new)
@@ -146,7 +146,7 @@ public class ModItems {
             .requires(Items.PAPER)
             .requires(Tags.Items.STRING)
             .unlockedBy("has_string", RegistrateRecipeProvider.has(Tags.Items.STRING))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "shapeless_book_with_string"));
+            .save(p, MysticalWorld.rl("shapeless_book_with_string"));
 
         ShapedRecipeBuilder.shaped(Items.BOOK, 1)
             .pattern("PP")
@@ -154,7 +154,7 @@ public class ModItems {
             .define('P', Items.PAPER)
             .define('S', Tags.Items.STRING)
             .unlockedBy("has_string", RegistrateRecipeProvider.has(Tags.Items.STRING))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "shaped_book_with_string"));
+            .save(p, MysticalWorld.rl("shaped_book_with_string"));
       })
       .tag(Tags.Items.STRING)
       .register();
@@ -408,7 +408,7 @@ public class ModItems {
 
   public static RegistryEntry<Item> INK_BOTTLE = MysticalWorld.REGISTRATE.item("ink_bottle", Item::new)
       .properties(o -> o.craftRemainder(Items.GLASS_BOTTLE))
-      .recipe((ctx, p) -> MysticalWorld.RECIPES.dye(ModItems.INK_BOTTLE, Items.BLACK_DYE.delegate, 1, 2, p))
+      .recipe((ctx, p) -> MysticalWorld.RECIPES.dye(ModItems.INK_BOTTLE, () -> Items.BLACK_DYE, 1, 2, p))
       .register();
 
   public static RegistryEntry<Item> TANNIN_VIAL = MysticalWorld.REGISTRATE.item("tannin_vial", Item::new)
@@ -420,7 +420,7 @@ public class ModItems {
                 .requires(Items.GLASS_BOTTLE)
                 .requires(Items.GLASS_BOTTLE)
                 .unlockedBy("has_gall_apple", RegistrateRecipeProvider.has(ModItems.GALL_APPLE.get()))
-                .save(p, new ResourceLocation(MysticalWorld.MODID, "tannin_vials_from_gall_apples"));
+                .save(p, MysticalWorld.rl("tannin_vials_from_gall_apples"));
 
             ShapelessRecipeBuilder.shapeless(Items.LEATHER, 3)
                 .requires(ctx.getEntry())
@@ -429,7 +429,7 @@ public class ModItems {
                 .requires(Items.ROTTEN_FLESH)
                 .unlockedBy("has_tannins", RegistrateRecipeProvider.has(ctx.getEntry()))
                 .unlockedBy("has_rotten_Flesh", RegistrateRecipeProvider.has(Items.ROTTEN_FLESH))
-                .save(p, new ResourceLocation(MysticalWorld.MODID, "leather_from_rotten_flesh_x3"));
+                .save(p, MysticalWorld.rl("leather_from_rotten_flesh_x3"));
 
             ShapelessRecipeBuilder.shapeless(Items.LEATHER, 2)
                 .requires(ctx.getEntry())
@@ -437,14 +437,14 @@ public class ModItems {
                 .requires(Items.ROTTEN_FLESH)
                 .unlockedBy("has_tannins", RegistrateRecipeProvider.has(ctx.getEntry()))
                 .unlockedBy("has_rotten_Flesh", RegistrateRecipeProvider.has(Items.ROTTEN_FLESH))
-                .save(p, new ResourceLocation(MysticalWorld.MODID, "leather_from_rotten_flesh_x2"));
+                .save(p, MysticalWorld.rl("leather_from_rotten_flesh_x2"));
 
             ShapelessRecipeBuilder.shapeless(Items.LEATHER, 1)
                 .requires(ctx.getEntry())
                 .requires(Items.ROTTEN_FLESH)
                 .unlockedBy("has_tannins", RegistrateRecipeProvider.has(ctx.getEntry()))
                 .unlockedBy("has_rotten_Flesh", RegistrateRecipeProvider.has(Items.ROTTEN_FLESH))
-                .save(p, new ResourceLocation(MysticalWorld.MODID, "leather_from_rotten_flesh_x1"));
+                .save(p, MysticalWorld.rl("leather_from_rotten_flesh_x1"));
           }
       )
       .lang("Vial of Tannin")
@@ -504,10 +504,10 @@ public class ModItems {
       .recipe((ctx, p) -> {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(MWTags.Items.RAW_TIN), ModItems.TIN_INGOT.get(), 0.7f, 200)
             .unlockedBy("has_raw_tin", RegistrateRecipeProvider.has(MWTags.Items.RAW_TIN))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "tin_ingot_from_raw_tin_smelting"));
+            .save(p, MysticalWorld.rl("tin_ingot_from_raw_tin_smelting"));
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(MWTags.Items.RAW_TIN), ModItems.TIN_INGOT.get(), 0.7f, 100)
             .unlockedBy("has_raw_tin", RegistrateRecipeProvider.has(MWTags.Items.RAW_TIN))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "tin_ingot_from_raw_tin_blasting"));
+            .save(p, MysticalWorld.rl("tin_ingot_from_raw_tin_blasting"));
         ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 9)
             .requires(MWTags.Items.RAW_TIN_STORAGE)
             .unlockedBy("has_raw_tin_storage", RegistrateRecipeProvider.has(MWTags.Items.RAW_TIN_STORAGE))
@@ -520,10 +520,10 @@ public class ModItems {
       .recipe((ctx, p) -> {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(MWTags.Items.RAW_LEAD), ModItems.LEAD_INGOT.get(), 0.7f, 200)
             .unlockedBy("has_raw_lead", RegistrateRecipeProvider.has(MWTags.Items.RAW_LEAD))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "lead_ingot_from_raw_lead_smelting"));
+            .save(p, MysticalWorld.rl("lead_ingot_from_raw_lead_smelting"));
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(MWTags.Items.RAW_LEAD), ModItems.LEAD_INGOT.get(), 0.7f, 100)
             .unlockedBy("has_raw_lead", RegistrateRecipeProvider.has(MWTags.Items.RAW_LEAD))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "lead_ingot_from_raw_lead_blasting"));
+            .save(p, MysticalWorld.rl("lead_ingot_from_raw_lead_blasting"));
         ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 9)
             .requires(MWTags.Items.RAW_LEAD_STORAGE)
             .unlockedBy("has_raw_lead_storage", RegistrateRecipeProvider.has(MWTags.Items.RAW_LEAD_STORAGE))
@@ -536,10 +536,10 @@ public class ModItems {
       .recipe((ctx, p) -> {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(MWTags.Items.RAW_SILVER), ModItems.SILVER_INGOT.get(), 0.7f, 200)
             .unlockedBy("has_raw_silver", RegistrateRecipeProvider.has(MWTags.Items.RAW_SILVER))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "silver_ingot_from_raw_silver_smelting"));
+            .save(p, MysticalWorld.rl("silver_ingot_from_raw_silver_smelting"));
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(MWTags.Items.RAW_SILVER), ModItems.SILVER_INGOT.get(), 0.7f, 100)
             .unlockedBy("has_raw_silver", RegistrateRecipeProvider.has(MWTags.Items.RAW_SILVER))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "silver_ingot_from_raw_silver_blasting"));
+            .save(p, MysticalWorld.rl("silver_ingot_from_raw_silver_blasting"));
         ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 9)
             .requires(MWTags.Items.RAW_SILVER_STORAGE)
             .unlockedBy("has_raw_silver_storage", RegistrateRecipeProvider.has(MWTags.Items.RAW_SILVER_STORAGE))
@@ -553,15 +553,15 @@ public class ModItems {
         ShapelessRecipeBuilder.shapeless(ctx.getEntry(), 3).requires(MWTags.Items.RAW_SILVER).requires(Items.RAW_COPPER).requires(Items.RAW_GOLD).unlockedBy("has_silver", RegistrateRecipeProvider.has(MWTags.Items.RAW_SILVER)).save(p);
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(MWTags.Items.RAW_ORICHALCUM), ModItems.ORICHALCUM_INGOT.get(), 0.7f, 200)
             .unlockedBy("has_raw_orichalcum", RegistrateRecipeProvider.has(MWTags.Items.RAW_ORICHALCUM))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "orichalcum_ingot_from_raw_orichalcum_smelting"));
+            .save(p, MysticalWorld.rl("orichalcum_ingot_from_raw_orichalcum_smelting"));
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(MWTags.Items.RAW_ORICHALCUM), ModItems.ORICHALCUM_INGOT.get(), 0.7f, 100)
             .unlockedBy("has_raw_orichalcum", RegistrateRecipeProvider.has(MWTags.Items.RAW_ORICHALCUM))
-            .save(p, new ResourceLocation(MysticalWorld.MODID, "orichalcum_ingot_from_raw_orichalcum_blasting"));
+            .save(p, MysticalWorld.rl("orichalcum_ingot_from_raw_orichalcum_blasting"));
       })
       .register();
 
   public static RegistryEntry<UnripePearlItem> YOUNG_PEARL = MysticalWorld.REGISTRATE.item("young_pearl", UnripePearlItem::new)
-      .recipe((ctx, p) -> MysticalWorld.RECIPES.singleItemUnfinished(ModItems.YOUNG_PEARL, () -> Items.ENDER_PEARL, 9, 1).save(p, new ResourceLocation(MysticalWorld.MODID, "ender_pearl_from_unripe_pearls")))
+      .recipe((ctx, p) -> MysticalWorld.RECIPES.singleItemUnfinished(ModItems.YOUNG_PEARL, () -> Items.ENDER_PEARL, 9, 1).save(p, MysticalWorld.rl("ender_pearl_from_unripe_pearls")))
       .register();
 
   // Ingots/gems
@@ -1021,7 +1021,7 @@ public class ModItems {
       .register();
 
   private static <T extends Item> ItemModelBuilder spawnEggModel(DataGenContext<Item, T> ctx, RegistrateItemModelProvider p) {
-    return p.withExistingParent(ctx.getName(), new ResourceLocation("item/template_spawn_egg"));
+    return p.withExistingParent(ctx.getName(), ResourceLocation.withDefaultNamespace("item/template_spawn_egg"));
   }
 
   public static RegistryEntry<ForgeSpawnEggItem> BEETLE_SPAWN_EGG = MysticalWorld.REGISTRATE.item("beetle_spawn_egg", (p) -> new ForgeSpawnEggItem(ModEntities.BEETLE, 0x418594, 0x211D15, p))

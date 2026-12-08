@@ -3,7 +3,6 @@ package mysticmods.mysticalworld.integration.patchouli.api;
 import mysticmods.mysticalworld.config.ConfigManager;
 import mysticmods.mysticalworld.config.MobConfig;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.BiomeDictionary;
 import org.apache.commons.lang3.text.WordUtils;
 import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
@@ -47,7 +46,7 @@ public class AnimalSpawnInfo implements IComponentProcessor {
         return IVariable.wrap(String.format("Groups of: %d-%d", animal.getMin(), animal.getMax()));
       }
     }
-    if (s.startsWith("biomes")) {
+/*    if (s.startsWith("biomes")) {
       if (animalName.equals("squid")) {
         return IVariable.wrap("Default biomes.");
       } else if (animalName.equals("endermini")) {
@@ -63,7 +62,7 @@ public class AnimalSpawnInfo implements IComponentProcessor {
         }
         return IVariable.wrap("Biomes tagged with: " + joiner);
       }
-    }
+    }*/
     if (s.startsWith("title")) {
       if (this.animalName.contains("_")) {
         return IVariable.wrap(WordUtils.capitalize(this.animalName.replace("_", " ")));

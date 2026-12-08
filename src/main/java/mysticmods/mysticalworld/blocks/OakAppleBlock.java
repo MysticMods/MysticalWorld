@@ -21,7 +21,7 @@ import noobanidus.libs.noobutil.block.BaseBlocks;
 import noobanidus.libs.noobutil.util.VoxelUtil;
 
 import javax.annotation.Nullable;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 public class OakAppleBlock extends BaseBlocks.CropsBlock {
   public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
@@ -71,7 +71,7 @@ public class OakAppleBlock extends BaseBlocks.CropsBlock {
   }
 
   @Override
-  public void randomTick(BlockState state, ServerLevel worldIn, BlockPos pos, Random random) {
+  public void randomTick(BlockState state, ServerLevel worldIn, BlockPos pos, RandomSource random) {
     if (worldIn.isClientSide) {
       return;
     }
@@ -139,7 +139,7 @@ public class OakAppleBlock extends BaseBlocks.CropsBlock {
   }
 
   @Override
-  public boolean isBonemealSuccess(Level worldIn, Random rand, BlockPos pos, BlockState state) {
+  public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state) {
     return false;
   }
 

@@ -7,6 +7,7 @@ import mysticmods.mysticalworld.MWTags;
 import mysticmods.mysticalworld.init.ModLoot;
 import net.minecraft.core.Registry;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionUtils;
@@ -20,7 +21,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashSet;
 import java.util.List;
-import java.util.Random;
 import java.util.Set;
 
 public class RandomPotionFunction extends LootItemConditionalFunction {
@@ -37,7 +37,7 @@ public class RandomPotionFunction extends LootItemConditionalFunction {
   }
 
   public ItemStack run(ItemStack stack, LootContext context) {
-    Random random = context.getRandom();
+    RandomSource random = context.getRandom();
 
     Set<Potion> blacklisted = new HashSet<>();
     Registry.POTION.getTagOrEmpty(getIgnoreTag()).forEach(o -> blacklisted.add(o.value()));

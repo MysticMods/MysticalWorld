@@ -51,7 +51,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 import java.util.Optional;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import java.util.Set;
 
 // TODO: Resynchronize this with EnderMan
@@ -340,10 +340,10 @@ public class EnderminiEntity extends PathfinderMob {
   private boolean shouldAttackPlayer(Player player) {
     if (betterEnd == 0) {
       if (END_VEIL_EFFECT == null) {
-        END_VEIL_EFFECT = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(BETTERENDFORGE, "end_veil"));
+        END_VEIL_EFFECT = ForgeRegistries.MOB_EFFECTS.getValue(ResourceLocation.fromNamespaceAndPath(BETTERENDFORGE, "end_veil"));
       }
       if (END_VEIL_ENCHANTMENT == null) {
-        END_VEIL_ENCHANTMENT = ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation(BETTERENDFORGE, "end_veil"));
+        END_VEIL_ENCHANTMENT = ForgeRegistries.ENCHANTMENTS.getValue(ResourceLocation.fromNamespaceAndPath(BETTERENDFORGE, "end_veil"));
       }
       if (END_VEIL_EFFECT == null || END_VEIL_ENCHANTMENT == null) {
         betterEnd = -1;
@@ -391,7 +391,7 @@ public class EnderminiEntity extends PathfinderMob {
   }
 
   public static boolean checkMonsterSpawnRules(EntityType<EnderminiEntity> pType, ServerLevelAccessor pLevel, MobSpawnType
-      pReason, BlockPos pPos, Random pRandom) {
+      pReason, BlockPos pPos, RandomSource pRandom) {
     return checkMobSpawnRules(pType, pLevel, pReason, pPos, pRandom);
   }
 
@@ -509,7 +509,7 @@ public class EnderminiEntity extends PathfinderMob {
      */
     @Override
     public void tick() {
-      Random random = this.enderman.getRandom();
+      RandomSource random = this.enderman.getRandom();
       Level world = this.enderman.level;
       int i = Mth.floor(this.enderman.getX() - 1.0D + random.nextDouble() * 2.0D);
       int j = Mth.floor(this.enderman.getY() + random.nextDouble() * 2.0D);
@@ -591,7 +591,7 @@ public class EnderminiEntity extends PathfinderMob {
      */
     @Override
     public void tick() {
-      Random random = this.enderman.getRandom();
+      RandomSource random = this.enderman.getRandom();
       Level world = this.enderman.level;
       int i = Mth.floor(this.enderman.getX() - 2.0D + random.nextDouble() * 4.0D);
       int j = Mth.floor(this.enderman.getY() + random.nextDouble() * 3.0D);

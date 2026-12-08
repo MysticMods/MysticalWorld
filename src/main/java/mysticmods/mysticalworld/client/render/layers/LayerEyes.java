@@ -10,11 +10,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 
 public class LayerEyes<T extends LavaCatEntity> extends EyesLayer<T, LavaCatModel<T>> {
-  private static final RenderType LAVA_EYES = AdditionalRenderTypes.getFullbrightEyes(new ResourceLocation(MysticalWorld.MODID, "textures/entity/magma_cat_eyes.png"));
-  private static final RenderType OBSIDIAN_EYES = AdditionalRenderTypes.getFullbrightEyes(new ResourceLocation(MysticalWorld.MODID, "textures/entity/magma_cat_obsidian_eyes.png"));
+  private static final RenderType LAVA_EYES = AdditionalRenderTypes.getFullbrightEyes(MysticalWorld.rl("textures/entity/magma_cat_eyes.png"));
+  private static final RenderType OBSIDIAN_EYES = AdditionalRenderTypes.getFullbrightEyes(MysticalWorld.rl("textures/entity/magma_cat_obsidian_eyes.png"));
 
   public LayerEyes(RenderLayerParent<T, LavaCatModel<T>> renderLayerParent) {
     super(renderLayerParent);

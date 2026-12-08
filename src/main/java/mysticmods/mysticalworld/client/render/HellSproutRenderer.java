@@ -13,7 +13,7 @@ public class HellSproutRenderer extends MobRenderer<HellSproutEntity, HellSprout
     super(context, new HellSproutModel(context.bakeLayer(ModelHolder.HELL_SPROUT)), 0.15f);
   }
 
-  public static ResourceLocation TEXTURE = new ResourceLocation(MysticalWorld.MODID, "textures/entity/sprout_hell.png");
+  public static ResourceLocation TEXTURE = MysticalWorld.rl("textures/entity/sprout_hell.png");
 
   @Override
   public ResourceLocation getTextureLocation(HellSproutEntity entity) {

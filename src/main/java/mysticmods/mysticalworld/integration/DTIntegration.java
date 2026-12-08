@@ -3,8 +3,8 @@ package mysticmods.mysticalworld.integration;
 import com.ferreusveritas.dynamictrees.api.GatherDataHelper;
 import com.ferreusveritas.dynamictrees.api.registry.RegistryHandler;
 import mysticmods.mysticalworld.MysticalWorld;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.forge.event.lifecycle.GatherDataEvent;
 
 public class DTIntegration {
 

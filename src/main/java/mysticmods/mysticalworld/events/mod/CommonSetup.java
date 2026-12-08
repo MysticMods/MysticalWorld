@@ -6,16 +6,16 @@ import mysticmods.mysticalworld.network.Networking;
 import mysticmods.mysticalworld.potions.PotionRecipes;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraftforge.common.PlantType;
 import net.minecraftforge.common.crafting.CompoundIngredient;
-import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import noobanidus.libs.noobutil.recipe.UniqueShapelessRecipe;
 import noobanidus.libs.noobutil.setup.ShadedCommonSetup;
 
@@ -61,8 +61,11 @@ public class CommonSetup {
     });
   }
 
+  // TODO:
   @SubscribeEvent
-  public static void registerRecipes(RegistryEvent.Register<RecipeSerializer<?>> event) {
-    UniqueShapelessRecipe.setStoredSerializer(ModRecipes.UNIQUE_SHAPELESS_RECIPE.get());
+  public static void registerRecipes(RegisterEvent event) {
+    if (event.getRegistryKey().equals(ForgeRegistries.Keys.RECIPE_SERIALIZERS)) {
+      UniqueShapelessRecipe.setStoredSerializer(ModRecipes.UNIQUE_SHAPELESS_RECIPE.get());
+    }
   }
 }

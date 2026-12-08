@@ -65,7 +65,7 @@ public class PlayerShoulderCapability implements IPlayerShoulderCapability, ICap
   @Override
   @Nullable
   public EntityType<?> getEntityType(ResourceLocation registryName) {
-    return ForgeRegistries.ENTITIES.getValue(registryName);
+    return ForgeRegistries.ENTITY_TYPES.getValue(registryName);
   }
 
   @Override
@@ -86,7 +86,7 @@ public class PlayerShoulderCapability implements IPlayerShoulderCapability, ICap
     this.animalSerialized = new CompoundTag();
     entity.save(this.animalSerialized);
     this.shouldered = true;
-    this.registryName = entity.getType().getRegistryName();
+    this.registryName = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
   }
 
   @Override
