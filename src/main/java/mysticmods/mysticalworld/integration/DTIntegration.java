@@ -37,6 +37,7 @@ public class DTIntegration {
     }
 
     public void gatherData(GatherDataEvent event) {
+
         DataGenerator generator = event.getGenerator();
         DTBlockTagsProvider blockTags = new DTBlockTagsProvider(generator, MysticalWorld.MODID, event.getExistingFileHelper());
         DTItemTagsProvider itemTags = new DTItemTagsProvider(generator, MysticalWorld.MODID, blockTags, event.getExistingFileHelper());

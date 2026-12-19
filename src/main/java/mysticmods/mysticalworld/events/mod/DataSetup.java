@@ -9,6 +9,7 @@ import mysticmods.mysticalworld.init.ModRecipes;
 import mysticmods.mysticalworld.integration.DTIntegration;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import noobanidus.libs.noobutil.recipe.UniqueShapelessRecipe;
 
@@ -22,7 +23,11 @@ public class DataSetup {
       event.getGenerator().addProvider(true, new PotionTagGenerator(event.getGenerator(), event.getExistingFileHelper()));
       event.getGenerator().addProvider(true, new BiomeTagGenerator(event.getGenerator(), event.getExistingFileHelper()));
       event.getGenerator().addProvider(true, BiomeModifierGenerator.create(event.getGenerator(), event.getExistingFileHelper()));
-      DTIntegration.INSTANCE.gatherData(event);
+      if (ModList.get().isLoaded("dynamictrees")) {
+        DTIntegration.INSTANCE.gatherData(event);
+      } else {
+        throw new IllegalStateException("You can't generate the data without having the data to generate! No Dynamic Trees will override the other tags.");
+      }
     }
   }
 }

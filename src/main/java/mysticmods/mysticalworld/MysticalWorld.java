@@ -10,6 +10,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.PlantType;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -66,6 +67,8 @@ public class MysticalWorld {
     ModLoot.register(modBus);
     ModFeatures.register(modBus);
 
-    DTIntegration.INSTANCE.load();
+    if (ModList.get().isLoaded("dynamictrees")) {
+      DTIntegration.INSTANCE.load();
+    }
   }
 }
