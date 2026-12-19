@@ -2,15 +2,14 @@ package mysticmods.mysticalworld.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-import java.util.List;
 
 public class HellSproutConfig extends MobConfig {
   protected int growChance;
 
   protected ForgeConfigSpec.IntValue configGrowChance;
 
-  public HellSproutConfig(String name, int chance, int min, int max, List<String> biomes, int growChance) {
-    super(name, chance, min, max, biomes);
+  public HellSproutConfig(String name, int growChance) {
+    super(name);
     this.growChance = growChance;
   }
 

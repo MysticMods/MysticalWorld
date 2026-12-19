@@ -1,7 +1,5 @@
 package mysticmods.mysticalworld.integration.patchouli.api;
 
-import mysticmods.mysticalworld.config.ConfigManager;
-import mysticmods.mysticalworld.config.MobConfig;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.text.WordUtils;
 import vazkii.patchouli.api.IComponentProcessor;
@@ -9,29 +7,31 @@ import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
 
 import java.util.List;
-import java.util.StringJoiner;
 
 @SuppressWarnings("unused")
 public class AnimalSpawnInfo implements IComponentProcessor {
+  private record SpawnInfo(int min, int max, String biomes) {
+  }
+
   private String animalName;
-  private MobConfig animal;
+  private SpawnInfo animal;
 
   @Override
   public void setup(IVariableProvider iVariableProvider) {
     String name = iVariableProvider.get("animal").asString();
     this.animalName = name;
     switch (name) {
-      case "deer" -> this.animal = ConfigManager.DEER_CONFIG;
-      case "frog" -> this.animal = ConfigManager.FROG_CONFIG;
-      case "sprout" -> this.animal = ConfigManager.GREEN_SPROUT_CONFIG;
-      case "beetle" -> this.animal = ConfigManager.BEETLE_CONFIG;
-      case "fennec" -> this.animal = ConfigManager.FENNEC_CONFIG;
-      case "endermini" -> this.animal = ConfigManager.ENDERMINI_CONFIG;
-      case "lava_cat" -> this.animal = ConfigManager.LAVA_CAT_CONFIG;
-      case "owl" -> this.animal = ConfigManager.OWL_CONFIG;
-      case "hell_sprout" -> this.animal = ConfigManager.HELL_SPROUT_CONFIG;
-      case "duck" -> this.animal = ConfigManager.DUCK_CONFIG;
-      case "clam" -> this.animal = ConfigManager.CLAM_CONFIG;
+      case "deer" -> this.animal = new SpawnInfo(2, 4, "Forests, taigas, plains and cold biomes");
+      case "frog" -> this.animal = new SpawnInfo(2, 4, "Swamps, jungles, rivers and beaches");
+      case "sprout" -> this.animal = new SpawnInfo(1, 2, "Forests, jungles, rivers, beaches and swamps");
+      case "beetle" -> this.animal = new SpawnInfo(2, 4, "Forests, jungles, swamps and plains");
+      case "fennec" -> this.animal = new SpawnInfo(1, 3, "Deserts, badlands and savannas");
+      case "endermini" -> this.animal = new SpawnInfo(1, 2, "The End");
+      case "lava_cat" -> this.animal = new SpawnInfo(1, 1, "The Nether");
+      case "owl" -> this.animal = new SpawnInfo(1, 3, "Forests, taigas, mountains and cold biomes");
+      case "hell_sprout" -> this.animal = new SpawnInfo(1, 2, "The Nether");
+      case "duck" -> this.animal = new SpawnInfo(1, 4, "Rivers, beaches, swamps and wet biomes");
+      case "clam" -> this.animal = new SpawnInfo(1, 1, "Oceans, rivers, beaches and swamps");
       default -> this.animal = null;
     }
   }
@@ -43,26 +43,16 @@ public class AnimalSpawnInfo implements IComponentProcessor {
       if (animalName.equals("squid")) {
         return IVariable.wrap("Standard group sizes.");
       } else {
-        return IVariable.wrap(String.format("Groups of: %d-%d", animal.getMin(), animal.getMax()));
+        return IVariable.wrap(String.format("Groups of: %d-%d", animal.min(), animal.max()));
       }
     }
-/*    if (s.startsWith("biomes")) {
+    if (s.startsWith("biomes")) {
       if (animalName.equals("squid")) {
         return IVariable.wrap("Default biomes.");
-      } else if (animalName.equals("endermini")) {
-        return IVariable.wrap("The End");
       } else {
-        StringJoiner joiner = new StringJoiner(", ");
-        for (BiomeDictionary.Type biomeName : animal.getBiomes()) {
-          // TODO: Localise according to 1.12
-          // TODO: How do in 1.18?
-          if (biomeName != null) {
-            joiner.add(WordUtils.capitalize(biomeName.getName().toLowerCase()));
-          }
-        }
-        return IVariable.wrap("Biomes tagged with: " + joiner);
+        return IVariable.wrap("Biomes: " + animal.biomes());
       }
-    }*/
+    }
     if (s.startsWith("title")) {
       if (this.animalName.contains("_")) {
         return IVariable.wrap(WordUtils.capitalize(this.animalName.replace("_", " ")));

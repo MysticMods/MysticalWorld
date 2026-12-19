@@ -1,13 +1,9 @@
 package mysticmods.mysticalworld.init;
 
-import com.google.common.collect.BiMap;
-import com.google.common.collect.HashBiMap;
 import com.tterrag.registrate.util.LazySpawnEggItem;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import mysticmods.mysticalworld.MysticalWorld;
-import mysticmods.mysticalworld.config.ConfigManager;
-import mysticmods.mysticalworld.config.MobConfig;
 import mysticmods.mysticalworld.entity.*;
 import mysticmods.mysticalworld.loot.conditions.*;
 import net.minecraft.advancements.critereon.EntityFlagsPredicate;
@@ -19,8 +15,6 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -294,44 +288,6 @@ public class ModEntities {
       ))
       .properties(o -> o.sized(0.75f, 0.75f).setTrackingRange(16).setShouldReceiveVelocityUpdates(true).setUpdateInterval(3))
       .register();
-
-  public static BiMap<RegistryEntry<? extends EntityType<?>>, MobConfig> configMap = HashBiMap.create();
-
-  static {
-    configMap.put(ModEntities.BEETLE, ConfigManager.BEETLE_CONFIG);
-    configMap.put(ModEntities.DEER, ConfigManager.DEER_CONFIG);
-    configMap.put(ModEntities.FROG, ConfigManager.FROG_CONFIG);
-    configMap.put(ModEntities.FENNEC, ConfigManager.FENNEC_CONFIG);
-    configMap.put(ModEntities.GREEN_SPROUT, ConfigManager.GREEN_SPROUT_CONFIG);
-    configMap.put(ModEntities.PURPLE_SPROUT, ConfigManager.PURPLE_SPROUT_CONFIG);
-    configMap.put(ModEntities.TAN_SPROUT, ConfigManager.TAN_SPROUT_CONFIG);
-    configMap.put(ModEntities.RED_SPROUT, ConfigManager.RED_SPROUT_CONFIG);
-    configMap.put(ModEntities.ENDERMINI, ConfigManager.ENDERMINI_CONFIG);
-    configMap.put(ModEntities.LAVA_CAT, ConfigManager.LAVA_CAT_CONFIG);
-    configMap.put(ModEntities.OWL, ConfigManager.OWL_CONFIG);
-    configMap.put(ModEntities.HELL_SPROUT, ConfigManager.HELL_SPROUT_CONFIG);
-    configMap.put(ModEntities.DUCK, ConfigManager.DUCK_CONFIG);
-    configMap.put(ModEntities.CLAM, ConfigManager.CLAM_CONFIG);
-  }
-
-/*  public static void registerEntity(BiomeLoadingEvent event, Set<BiomeDictionary.Type> types) {
-    for (Map.Entry<RegistryEntry<? extends EntityType<?>>, MobConfig> entry : configMap.entrySet()) {
-      MobConfig conf = entry.getValue();
-      if (conf.shouldRegister()) {
-        Set<BiomeDictionary.Type> types2 = new HashSet<>(types);
-        types2.retainAll(conf.getBiomes());
-        if (!types2.isEmpty()) {
-          if (conf.getRestriction() == BiomeDictionary.Type.NETHER && event.getCategory() == Biome.BiomeCategory.NETHER) {
-            event.getSpawns().getSpawner(conf.getClassification()).add(new MobSpawnSettings.SpawnerData(entry.getKey().get(), conf.getChance(), conf.getMin(), conf.getMax()));
-          } else if (conf.getRestriction() == BiomeDictionary.Type.OVERWORLD && event.getCategory() != Biome.BiomeCategory.NETHER && event.getCategory() != Biome.BiomeCategory.THEEND) {
-            event.getSpawns().getSpawner(conf.getClassification()).add(new MobSpawnSettings.SpawnerData(entry.getKey().get(), conf.getChance(), conf.getMin(), conf.getMax()));
-          } else if (conf.getRestriction() == BiomeDictionary.Type.END && event.getCategory() == Biome.BiomeCategory.THEEND) {
-            event.getSpawns().getSpawner(conf.getClassification()).add(new MobSpawnSettings.SpawnerData(entry.getKey().get(), conf.getChance(), conf.getMin(), conf.getMax()));
-          }
-        }
-      }
-    }
-  }*/
 
   public static void registerEntities() {
     SpawnPlacements.register(DEER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);

@@ -1,6 +1,7 @@
 package mysticmods.mysticalworld.events.mod;
 
 import mysticmods.mysticalworld.MysticalWorld;
+import mysticmods.mysticalworld.gen.BiomeModifierGenerator;
 import mysticmods.mysticalworld.gen.BiomeTagGenerator;
 import mysticmods.mysticalworld.gen.LootTableGenerator;
 import mysticmods.mysticalworld.gen.PotionTagGenerator;
@@ -20,6 +21,7 @@ public class DataSetup {
       event.getGenerator().addProvider(true, new LootTableGenerator(event.getGenerator()));
       event.getGenerator().addProvider(true, new PotionTagGenerator(event.getGenerator(), event.getExistingFileHelper()));
       event.getGenerator().addProvider(true, new BiomeTagGenerator(event.getGenerator(), event.getExistingFileHelper()));
+      event.getGenerator().addProvider(true, BiomeModifierGenerator.create(event.getGenerator(), event.getExistingFileHelper()));
       DTIntegration.INSTANCE.gatherData(event);
     }
   }

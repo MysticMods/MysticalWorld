@@ -3,7 +3,6 @@ package mysticmods.mysticalworld.config;
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import com.electronwill.nightconfig.core.io.WritingMode;
 import mysticmods.mysticalworld.MysticalWorld;
-import mysticmods.mysticalworld.init.ModFeatures;
 import mysticmods.mysticalworld.init.ModMaterials;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -22,23 +21,11 @@ public class ConfigManager {
   private static final ForgeConfigSpec.Builder COMMON_BUILDER = new ForgeConfigSpec.Builder();
 
   public static ForgeConfigSpec COMMON_CONFIG;
-  public static MobConfig DEER_CONFIG;
-  public static MobConfig GREEN_SPROUT_CONFIG;
-  public static MobConfig RED_SPROUT_CONFIG;
-  public static MobConfig PURPLE_SPROUT_CONFIG;
-  public static MobConfig TAN_SPROUT_CONFIG;
   public static HellSproutConfig HELL_SPROUT_CONFIG;
-  public static MobConfig BEETLE_CONFIG;
-  public static MobConfig FENNEC_CONFIG;
-  public static MobConfig FROG_CONFIG;
-  public static MobConfig ENDERMINI_CONFIG;
-  public static MobConfig LAVA_CAT_CONFIG;
-  public static MobConfig OWL_CONFIG;
   public static SilkwormConfig SILKWORM_CONFIG;
   public static HatConfig HAT_CONFIG;
   public static TreeConfig DEAD_TREE_CONFIG;
   public static StonepetalConfig STONEPETAL_CONFIG;
-  public static MobConfig DUCK_CONFIG;
   public static ClamConfig CLAM_CONFIG;
   public static OreConfig TIN_ORE;
   public static OreConfig SILVER_ORE;
@@ -110,37 +97,13 @@ public class ConfigManager {
   }
 
   private static void registerMobConfigs() {
-    DEER_CONFIG = new MobConfig("Deer", 6, 2, 4, Arrays.asList("forest", "icy", "taiga", "plains"));
-    GREEN_SPROUT_CONFIG = new MobConfig("Green Sprout", 2, 1, 2, Arrays.asList("jungle", "river", "forest", "beach"));
-    RED_SPROUT_CONFIG = new MobConfig("Red Sprout", 2, 1, 2, Arrays.asList("jungle", "river", "forest", "beach"));
-    TAN_SPROUT_CONFIG = new MobConfig("Tan Sprout", 2, 1, 2, Arrays.asList("jungle", "river", "forest", "beach"));
-    PURPLE_SPROUT_CONFIG = new MobConfig("Purple Sprout", 2, 1, 2, Arrays.asList("jungle", "river", "forest", "beach"));
-    HELL_SPROUT_CONFIG = new HellSproutConfig("Hell Sprout", 2, 1, 2, Collections.singletonList("nether"), 100);
-    FENNEC_CONFIG = new MobConfig("Fennec", 4, 1, 3, Arrays.asList("sandy", "hot", "mesa", "savanna"));
-    BEETLE_CONFIG = new MobConfig("Beetle", 5, 2, 4, Arrays.asList("swamp", "jungle", "forest", "plains"));
-    FROG_CONFIG = new MobConfig("Frog", 6, 2, 4, Arrays.asList("swamp", "jungle", "beach", "river"));
-    ENDERMINI_CONFIG = new MobConfig("Endermini", 2, 1, 2, Collections.singletonList("end")/*, BiomeDictionary.Type.END*/);
-    OWL_CONFIG = new MobConfig("Owl", 9, 1, 3, Arrays.asList("taiga", "extreme_hills", "forest", "icy"));
-    LAVA_CAT_CONFIG = new MobConfig("Lava Cat", 2, 1, 1, Collections.singletonList("nether")/*, BiomeDictionary.Type.NETHER*/);
+    HELL_SPROUT_CONFIG = new HellSproutConfig("Hell Sprout", 100);
     SILKWORM_CONFIG = new SilkwormConfig(true, 65, 1, 68);
-    DUCK_CONFIG = new MobConfig("Duck", 5, 1, 4, Arrays.asList("wet", "swamp", "river", "beach"));
     HAT_CONFIG = new HatConfig();
-    CLAM_CONFIG = new ClamConfig("Clam", 2, 1, 1, Arrays.asList("ocean", "river", "beach", "swamp", "wet"), 31, 2300, 5100);
+    CLAM_CONFIG = new ClamConfig("Clam", 31, 2300, 5100);
 
-    DEER_CONFIG.apply(COMMON_BUILDER);
-    GREEN_SPROUT_CONFIG.apply(COMMON_BUILDER);
-    TAN_SPROUT_CONFIG.apply(COMMON_BUILDER);
-    PURPLE_SPROUT_CONFIG.apply(COMMON_BUILDER);
-    RED_SPROUT_CONFIG.apply(COMMON_BUILDER);
     HELL_SPROUT_CONFIG.apply(COMMON_BUILDER);
-    FENNEC_CONFIG.apply(COMMON_BUILDER);
-    BEETLE_CONFIG.apply(COMMON_BUILDER);
-    FROG_CONFIG.apply(COMMON_BUILDER);
-    ENDERMINI_CONFIG.apply(COMMON_BUILDER);
-    OWL_CONFIG.apply(COMMON_BUILDER);
-    LAVA_CAT_CONFIG.apply(COMMON_BUILDER);
     SILKWORM_CONFIG.apply(COMMON_BUILDER);
-    DUCK_CONFIG.apply(COMMON_BUILDER);
     CLAM_CONFIG.apply(COMMON_BUILDER);
   }
 
@@ -152,7 +115,6 @@ public class ConfigManager {
 
   public static void configReload(ModConfigEvent event) {
     CONFIGS.forEach(AbstractConfig::reset);
-    ModFeatures.ORE_FEATURES = null;
   }
 
   @SubscribeEvent

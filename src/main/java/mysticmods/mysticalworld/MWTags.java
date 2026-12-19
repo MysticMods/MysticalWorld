@@ -157,6 +157,21 @@ public class MWTags {
   }
 
   public static class Biomes extends MWTags {
+    public static TagKey<Biome> HAS_DEER_SPAWNS = modTag("has_deer_spawns");
+    public static TagKey<Biome> HAS_SPROUT_SPAWNS = modTag("has_sprout_spawns");
+    public static TagKey<Biome> HAS_HELL_SPROUT_SPAWNS = modTag("has_hell_sprout_spawns");
+    public static TagKey<Biome> HAS_FENNEC_SPAWNS = modTag("has_fennec_spawns");
+    public static TagKey<Biome> HAS_BEETLE_SPAWNS = modTag("has_beetle_spawns");
+    public static TagKey<Biome> HAS_FROG_SPAWNS = modTag("has_frog_spawns");
+    public static TagKey<Biome> HAS_ENDERMINI_SPAWNS = modTag("has_endermini_spawns");
+    public static TagKey<Biome> HAS_LAVA_CAT_SPAWNS = modTag("has_lava_cat_spawns");
+    public static TagKey<Biome> HAS_OWL_SPAWNS = modTag("has_owl_spawns");
+    public static TagKey<Biome> HAS_DUCK_SPAWNS = modTag("has_duck_spawns");
+    public static TagKey<Biome> HAS_CLAM_SPAWNS = modTag("has_clam_spawns");
+    public static TagKey<Biome> HAS_ORES = modTag("has_ores");
+    public static TagKey<Biome> HAS_CHARRED_TREES = modTag("has_charred_trees");
+    public static TagKey<Biome> HAS_STONEPETAL = modTag("has_stonepetal");
+    public static TagKey<Biome> HAS_WILD_AUBERGINE = modTag("has_wild_aubergine");
     public static TagKey<Biome> HAS_HUT = modTag("has_structure/hut");
     public static TagKey<Biome> HAS_RUINED_HUT = modTag("has_structure/ruined_hut");
     public static TagKey<Biome> HAS_BARROW = modTag("has_structure/barrow");
