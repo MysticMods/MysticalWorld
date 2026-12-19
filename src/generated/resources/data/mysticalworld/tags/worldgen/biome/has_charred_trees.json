@@ -1,0 +1,30 @@
+{
+  "values": [
+    "#minecraft:is_savanna",
+    "#minecraft:is_forest",
+    {
+      "id": "#forge:is_dead",
+      "required": false
+    },
+    {
+      "id": "#forge:is_sandy",
+      "required": false
+    },
+    {
+      "id": "#forge:is_wasteland",
+      "required": false
+    },
+    {
+      "id": "#c:savanna",
+      "required": false
+    },
+    {
+      "id": "#c:forest",
+      "required": false
+    },
+    {
+      "id": "#c:desert",
+      "required": false
+    }
+  ]
+}

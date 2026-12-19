@@ -2,7 +2,6 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "rolls": 1.0,
       "bonus_rolls": 0.0,
       "entries": [
         {
@@ -13,15 +12,15 @@
               "inverse": false
             },
             {
-              "condition": "minecraft:random_chance",
-              "chance": 0.7
+              "chance": 0.7,
+              "condition": "minecraft:random_chance"
             }
           ],
           "functions": [
             {
-              "function": "minecraft:set_count",
+              "add": false,
               "count": 1.0,
-              "add": false
+              "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:obsidian"
@@ -36,9 +35,9 @@
           ],
           "functions": [
             {
-              "function": "minecraft:set_count",
+              "add": false,
               "count": 1.0,
-              "add": false
+              "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:cobblestone"
@@ -53,14 +52,15 @@
           ],
           "functions": [
             {
-              "function": "minecraft:set_count",
+              "add": false,
               "count": 1.0,
-              "add": false
+              "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:cobblestone"
         }
-      ]
+      ],
+      "rolls": 1.0
     }
   ]
 }

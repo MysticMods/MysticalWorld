@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#mysticalworld:has_deer_spawns",
+  "spawners": {
+    "type": "mysticalworld:deer",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 6
+  }
+}

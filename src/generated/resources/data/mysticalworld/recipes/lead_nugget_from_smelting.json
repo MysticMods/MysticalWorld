@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.15,
   "ingredient": {
     "tag": "mysticalworld:lead_items"
   },
-  "result": "mysticalworld:lead_nugget",
-  "experience": 0.15,
-  "cookingtime": 200
+  "result": "mysticalworld:lead_nugget"
 }

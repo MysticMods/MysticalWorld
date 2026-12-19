@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 1,
   "ingredient": {
     "item": "mysticalworld:lead_block"
   },
-  "result": "mysticalworld:lead_pressure_plate",
-  "count": 1
+  "result": "mysticalworld:lead_pressure_plate"
 }

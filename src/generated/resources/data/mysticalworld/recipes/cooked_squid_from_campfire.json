@@ -1,9 +1,9 @@
 {
   "type": "minecraft:campfire_cooking",
+  "cookingtime": 600,
+  "experience": 0.15,
   "ingredient": {
     "item": "mysticalworld:raw_squid"
   },
-  "result": "mysticalworld:cooked_squid",
-  "experience": 0.15,
-  "cookingtime": 600
+  "result": "mysticalworld:cooked_squid"
 }

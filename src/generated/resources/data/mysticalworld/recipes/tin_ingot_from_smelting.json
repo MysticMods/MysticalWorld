@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.125,
   "ingredient": {
     "tag": "forge:ores/tin"
   },
-  "result": "mysticalworld:tin_ingot",
-  "experience": 0.125,
-  "cookingtime": 200
+  "result": "mysticalworld:tin_ingot"
 }

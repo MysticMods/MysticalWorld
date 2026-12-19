@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XX"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:soft_obsidian"
     }
   },
+  "pattern": [
+    "XX"
+  ],
   "result": {
     "item": "mysticalworld:soft_obsidian_pressure_plate"
   }

@@ -1,6 +1,13 @@
 {
-  "replace": false,
   "values": [
-    "minecraft:desert"
+    "#minecraft:has_structure/desert_pyramid",
+    {
+      "id": "#forge:is_desert",
+      "required": false
+    },
+    {
+      "id": "#c:desert",
+      "required": false
+    }
   ]
 }

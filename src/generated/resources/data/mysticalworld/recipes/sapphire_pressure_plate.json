@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XX"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:sapphire_block"
     }
   },
+  "pattern": [
+    "XX"
+  ],
   "result": {
     "item": "mysticalworld:sapphire_pressure_plate"
   }

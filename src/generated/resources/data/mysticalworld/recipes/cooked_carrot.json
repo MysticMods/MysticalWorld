@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.15,
   "ingredient": {
     "tag": "forge:crops/carrot"
   },
-  "result": "mysticalworld:cooked_carrot",
-  "experience": 0.15,
-  "cookingtime": 200
+  "result": "mysticalworld:cooked_carrot"
 }

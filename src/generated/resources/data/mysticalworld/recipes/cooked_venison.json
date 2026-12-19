@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.15,
   "ingredient": {
     "item": "mysticalworld:venison"
   },
-  "result": "mysticalworld:cooked_venison",
-  "experience": 0.15,
-  "cookingtime": 200
+  "result": "mysticalworld:cooked_venison"
 }

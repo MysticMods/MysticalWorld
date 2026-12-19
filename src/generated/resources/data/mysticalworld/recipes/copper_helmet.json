@@ -1,14 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XXX",
-    "X X"
-  ],
   "key": {
     "X": {
       "tag": "forge:ingots/copper"
     }
   },
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
   "result": {
     "item": "mysticalworld:copper_helmet"
   }

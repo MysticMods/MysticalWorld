@@ -1,18 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:string"
+    },
+    "X": {
+      "tag": "forge:rods/wooden"
+    }
+  },
   "pattern": [
     "  X",
     " XS",
     "X S"
   ],
-  "key": {
-    "X": {
-      "tag": "forge:rods/wooden"
-    },
-    "S": {
-      "tag": "forge:string"
-    }
-  },
   "result": {
     "item": "minecraft:fishing_rod"
   }

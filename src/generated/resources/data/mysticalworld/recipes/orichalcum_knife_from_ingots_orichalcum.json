@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "X": {
+      "tag": "forge:ingots/orichalcum"
+    }
+  },
   "pattern": [
     " X",
     "S "
   ],
-  "key": {
-    "X": {
-      "tag": "forge:ingots/orichalcum"
-    },
-    "S": {
-      "tag": "forge:rods/wooden"
-    }
-  },
   "result": {
     "item": "mysticalworld:orichalcum_knife"
   }

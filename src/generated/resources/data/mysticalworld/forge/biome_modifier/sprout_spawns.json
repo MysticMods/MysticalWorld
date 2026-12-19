@@ -1,0 +1,30 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#mysticalworld:has_sprout_spawns",
+  "spawners": [
+    {
+      "type": "mysticalworld:green_sprout",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 2
+    },
+    {
+      "type": "mysticalworld:purple_sprout",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 2
+    },
+    {
+      "type": "mysticalworld:red_sprout",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 2
+    },
+    {
+      "type": "mysticalworld:tan_sprout",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 2
+    }
+  ]
+}

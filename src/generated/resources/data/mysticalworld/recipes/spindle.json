@@ -1,21 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "T": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "X": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
   "pattern": [
     " S ",
     "XXX",
     " T "
   ],
-  "key": {
-    "S": {
-      "tag": "forge:rods/wooden"
-    },
-    "X": {
-      "tag": "minecraft:wooden_slabs"
-    },
-    "T": {
-      "item": "minecraft:tripwire_hook"
-    }
-  },
   "result": {
     "item": "mysticalworld:spindle"
   }

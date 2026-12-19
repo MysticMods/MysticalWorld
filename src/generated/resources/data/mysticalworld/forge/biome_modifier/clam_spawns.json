@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#mysticalworld:has_clam_spawns",
+  "spawners": {
+    "type": "mysticalworld:clam",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

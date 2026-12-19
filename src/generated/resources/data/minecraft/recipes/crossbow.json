@@ -1,24 +1,24 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "S": {
+      "tag": "forge:string"
+    },
+    "T": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "X": {
+      "tag": "forge:rods/wooden"
+    }
+  },
   "pattern": [
     "XIX",
     "STS",
     " X "
   ],
-  "key": {
-    "X": {
-      "tag": "forge:rods/wooden"
-    },
-    "S": {
-      "tag": "forge:string"
-    },
-    "I": {
-      "tag": "forge:ingots/iron"
-    },
-    "T": {
-      "item": "minecraft:tripwire_hook"
-    }
-  },
   "result": {
     "item": "minecraft:crossbow"
   }

@@ -1,10 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "AAA",
-    "MLM",
-    "BBB"
-  ],
   "key": {
     "A": {
       "item": "mysticalworld:cooked_aubergine"
@@ -24,8 +19,13 @@
       }
     ]
   },
+  "pattern": [
+    "AAA",
+    "MLM",
+    "BBB"
+  ],
   "result": {
-    "item": "mysticalworld:stewed_eggplant",
-    "count": 3
+    "count": 3,
+    "item": "mysticalworld:stewed_eggplant"
   }
 }

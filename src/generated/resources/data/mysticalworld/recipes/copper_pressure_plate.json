@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XX"
-  ],
   "key": {
     "X": {
       "item": "minecraft:copper_block"
     }
   },
+  "pattern": [
+    "XX"
+  ],
   "result": {
     "item": "mysticalworld:copper_pressure_plate"
   }

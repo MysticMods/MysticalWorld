@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#mysticalworld:has_frog_spawns",
+  "spawners": {
+    "type": "mysticalworld:frog",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 6
+  }
+}

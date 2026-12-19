@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#mysticalworld:has_endermini_spawns",
+  "spawners": {
+    "type": "mysticalworld:endermini",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 2
+  }
+}

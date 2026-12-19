@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 1,
   "ingredient": {
     "item": "minecraft:red_mushroom_block"
   },
-  "result": "mysticalworld:red_mushroom_wall",
-  "count": 1
+  "result": "mysticalworld:red_mushroom_wall"
 }

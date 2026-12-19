@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 1,
   "ingredient": {
     "item": "mysticalworld:silver_block"
   },
-  "result": "mysticalworld:silver_wall",
-  "count": 1
+  "result": "mysticalworld:silver_wall"
 }

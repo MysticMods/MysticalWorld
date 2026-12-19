@@ -1,10 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "AAA",
-    "KKK",
-    "BBB"
-  ],
   "key": {
     "A": {
       "tag": "forge:crops/aubergine"
@@ -16,8 +11,13 @@
       "item": "minecraft:kelp"
     }
   },
+  "pattern": [
+    "AAA",
+    "KKK",
+    "BBB"
+  ],
   "result": {
-    "item": "mysticalworld:aubergine_salad",
-    "count": 3
+    "count": 3,
+    "item": "mysticalworld:aubergine_salad"
   }
 }

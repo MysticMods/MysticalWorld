@@ -1,9 +1,9 @@
 {
   "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.125,
   "ingredient": {
     "tag": "forge:dusts/lead"
   },
-  "result": "mysticalworld:lead_ingot",
-  "experience": 0.125,
-  "cookingtime": 100
+  "result": "mysticalworld:lead_ingot"
 }

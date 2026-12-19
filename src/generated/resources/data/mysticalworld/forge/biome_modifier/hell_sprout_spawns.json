@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#mysticalworld:has_hell_sprout_spawns",
+  "spawners": {
+    "type": "mysticalworld:hell_sprout",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 2
+  }
+}

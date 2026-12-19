@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "X": {
+      "tag": "forge:ingots/netherite"
+    }
+  },
   "pattern": [
     " X",
     "S "
   ],
-  "key": {
-    "X": {
-      "tag": "forge:ingots/netherite"
-    },
-    "S": {
-      "tag": "forge:rods/wooden"
-    }
-  },
   "result": {
     "item": "mysticalworld:netherite_knife"
   }

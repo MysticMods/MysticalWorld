@@ -1,9 +1,9 @@
 {
   "type": "minecraft:campfire_cooking",
+  "cookingtime": 600,
+  "experience": 0.05,
   "ingredient": {
     "item": "mysticalworld:assorted_seeds"
   },
-  "result": "mysticalworld:cooked_seeds",
-  "experience": 0.05,
-  "cookingtime": 600
+  "result": "mysticalworld:cooked_seeds"
 }

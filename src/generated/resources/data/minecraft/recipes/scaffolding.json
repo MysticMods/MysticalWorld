@@ -1,20 +1,20 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:string"
+    },
+    "X": {
+      "item": "minecraft:bamboo"
+    }
+  },
   "pattern": [
     "XSX",
     "X X",
     "X X"
   ],
-  "key": {
-    "X": {
-      "item": "minecraft:bamboo"
-    },
-    "S": {
-      "tag": "forge:string"
-    }
-  },
   "result": {
-    "item": "minecraft:scaffolding",
-    "count": 6
+    "count": 6,
+    "item": "minecraft:scaffolding"
   }
 }

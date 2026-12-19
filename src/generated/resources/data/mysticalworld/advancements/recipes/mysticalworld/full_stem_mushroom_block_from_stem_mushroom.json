@@ -1,13 +1,13 @@
 {
   "parent": "minecraft:recipes/root",
-  "rewards": {
-    "recipes": [
-      "mysticalworld:full_stem_mushroom_block_from_stem_mushroom"
-    ]
-  },
   "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mysticalworld:full_stem_mushroom_block_from_stem_mushroom"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
     "has_vanilla_stem_mushroom": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
@@ -16,13 +16,8 @@
             ]
           }
         ]
-      }
-    },
-    "has_the_recipe": {
-      "trigger": "minecraft:recipe_unlocked",
-      "conditions": {
-        "recipe": "mysticalworld:full_stem_mushroom_block_from_stem_mushroom"
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
@@ -30,5 +25,10 @@
       "has_vanilla_stem_mushroom",
       "has_the_recipe"
     ]
-  ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mysticalworld:full_stem_mushroom_block_from_stem_mushroom"
+    ]
+  }
 }

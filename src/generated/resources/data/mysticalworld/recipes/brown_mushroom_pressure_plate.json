@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XX"
-  ],
   "key": {
     "X": {
       "item": "minecraft:brown_mushroom_block"
     }
   },
+  "pattern": [
+    "XX"
+  ],
   "result": {
     "item": "mysticalworld:brown_mushroom_pressure_plate"
   }

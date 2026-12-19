@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "X",
-    "X",
-    "X"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:iron_brick"
     }
   },
+  "pattern": [
+    "X",
+    "X",
+    "X"
+  ],
   "result": {
-    "item": "mysticalworld:iron_brick_wide_post",
-    "count": 6
+    "count": 6,
+    "item": "mysticalworld:iron_brick_wide_post"
   }
 }

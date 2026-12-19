@@ -1,25 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
-  "rewards": {
-    "recipes": [
-      "mysticalworld:leather_from_rotten_flesh_x3"
-    ]
-  },
   "criteria": {
-    "has_tannins": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "mysticalworld:tannin_vial"
-            ]
-          }
-        ]
-      }
-    },
     "has_rotten_Flesh": {
-      "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
@@ -28,13 +10,26 @@
             ]
           }
         ]
-      }
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tannins": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mysticalworld:tannin_vial"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     },
     "has_the_recipe": {
-      "trigger": "minecraft:recipe_unlocked",
       "conditions": {
         "recipe": "mysticalworld:leather_from_rotten_flesh_x3"
-      }
+      },
+      "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
@@ -43,5 +38,10 @@
       "has_rotten_Flesh",
       "has_the_recipe"
     ]
-  ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mysticalworld:leather_from_rotten_flesh_x3"
+    ]
+  }
 }

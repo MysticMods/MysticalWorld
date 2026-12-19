@@ -1,15 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "CCC",
-    "C C",
-    "C C"
-  ],
   "key": {
     "C": {
       "tag": "mysticalworld:carapace"
     }
   },
+  "pattern": [
+    "CCC",
+    "C C",
+    "C C"
+  ],
   "result": {
     "item": "mysticalworld:beetle_leggings"
   }

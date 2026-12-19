@@ -1,9 +1,9 @@
 {
   "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.15,
   "ingredient": {
     "tag": "mysticalworld:copper_items"
   },
-  "result": "mysticalworld:copper_nugget",
-  "experience": 0.15,
-  "cookingtime": 100
+  "result": "mysticalworld:copper_nugget"
 }

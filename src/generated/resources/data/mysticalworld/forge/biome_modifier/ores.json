@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalworld:has_ores",
+  "features": [
+    "mysticalworld:tin_ore",
+    "mysticalworld:silver_ore",
+    "mysticalworld:lead_ore",
+    "mysticalworld:sapphire_ore",
+    "mysticalworld:granite_quartz_ore"
+  ],
+  "step": "underground_ores"
+}

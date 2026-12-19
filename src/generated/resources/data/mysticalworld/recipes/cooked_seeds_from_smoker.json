@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smoking",
+  "cookingtime": 100,
+  "experience": 0.05,
   "ingredient": {
     "item": "mysticalworld:assorted_seeds"
   },
-  "result": "mysticalworld:cooked_seeds",
-  "experience": 0.05,
-  "cookingtime": 100
+  "result": "mysticalworld:cooked_seeds"
 }

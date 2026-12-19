@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 2,
   "ingredient": {
     "item": "mysticalworld:pearl_block"
   },
-  "result": "mysticalworld:pearl_slab",
-  "count": 2
+  "result": "mysticalworld:pearl_slab"
 }

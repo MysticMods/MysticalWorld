@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XX"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:blackened_stone"
     }
   },
+  "pattern": [
+    "XX"
+  ],
   "result": {
     "item": "mysticalworld:blackened_stone_pressure_plate"
   }

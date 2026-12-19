@@ -1,9 +1,9 @@
 {
   "type": "minecraft:campfire_cooking",
+  "cookingtime": 600,
+  "experience": 0.15,
   "ingredient": {
     "tag": "forge:crops/carrot"
   },
-  "result": "mysticalworld:cooked_carrot",
-  "experience": 0.15,
-  "cookingtime": 600
+  "result": "mysticalworld:cooked_carrot"
 }

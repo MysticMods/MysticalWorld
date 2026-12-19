@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 1,
   "ingredient": {
     "item": "mysticalworld:carapace_block"
   },
-  "result": "mysticalworld:carapace_stairs",
-  "count": 1
+  "result": "mysticalworld:carapace_stairs"
 }

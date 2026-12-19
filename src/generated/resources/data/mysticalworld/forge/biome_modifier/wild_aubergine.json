@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalworld:has_wild_aubergine",
+  "features": "mysticalworld:wild_aubergine_patch",
+  "step": "vegetal_decoration"
+}

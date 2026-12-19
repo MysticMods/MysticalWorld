@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column_horizontal",
   "textures": {
-    "side": "mysticalworld:block/charred_log",
-    "end": "mysticalworld:block/charred_log_top"
+    "end": "mysticalworld:block/charred_log_top",
+    "side": "mysticalworld:block/charred_log"
   }
 }

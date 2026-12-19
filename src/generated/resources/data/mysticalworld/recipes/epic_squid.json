@@ -1,23 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "CAC",
-    "AEA",
-    "CAC"
-  ],
   "key": {
-    "C": {
-      "item": "mysticalworld:cooked_squid"
-    },
     "A": {
       "tag": "mysticalworld:gems"
+    },
+    "C": {
+      "item": "mysticalworld:cooked_squid"
     },
     "E": {
       "tag": "forge:gems/emerald"
     }
   },
+  "pattern": [
+    "CAC",
+    "AEA",
+    "CAC"
+  ],
   "result": {
-    "item": "mysticalworld:epic_squid",
-    "count": 2
+    "count": 2,
+    "item": "mysticalworld:epic_squid"
   }
 }

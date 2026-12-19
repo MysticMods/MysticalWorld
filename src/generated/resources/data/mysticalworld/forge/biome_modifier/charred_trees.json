@@ -1,0 +1,15 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalworld:has_charred_trees",
+  "features": "mysticalworld:charred_tree",
+  "forge:conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "dynamictrees"
+      }
+    }
+  ],
+  "step": "vegetal_decoration"
+}

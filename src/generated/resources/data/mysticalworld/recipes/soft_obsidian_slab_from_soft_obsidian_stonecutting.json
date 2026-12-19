@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 2,
   "ingredient": {
     "item": "mysticalworld:soft_obsidian"
   },
-  "result": "mysticalworld:soft_obsidian_slab",
-  "count": 2
+  "result": "mysticalworld:soft_obsidian_slab"
 }

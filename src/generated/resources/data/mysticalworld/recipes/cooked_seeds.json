@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.05,
   "ingredient": {
     "item": "mysticalworld:assorted_seeds"
   },
-  "result": "mysticalworld:cooked_seeds",
-  "experience": 0.05,
-  "cookingtime": 200
+  "result": "mysticalworld:cooked_seeds"
 }

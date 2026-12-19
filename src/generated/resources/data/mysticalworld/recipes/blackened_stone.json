@@ -1,9 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "AB",
-    "BA"
-  ],
   "key": {
     "A": {
       "tag": "forge:stone"
@@ -17,8 +13,12 @@
       }
     ]
   },
+  "pattern": [
+    "AB",
+    "BA"
+  ],
   "result": {
-    "item": "mysticalworld:blackened_stone",
-    "count": 4
+    "count": 4,
+    "item": "mysticalworld:blackened_stone"
   }
 }

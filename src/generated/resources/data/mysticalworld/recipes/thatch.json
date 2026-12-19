@@ -1,9 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XY",
-    "YX"
-  ],
   "key": {
     "X": {
       "item": "minecraft:hay_block"
@@ -12,8 +8,12 @@
       "tag": "forge:crops/wheat"
     }
   },
+  "pattern": [
+    "XY",
+    "YX"
+  ],
   "result": {
-    "item": "mysticalworld:thatch",
-    "count": 32
+    "count": 32,
+    "item": "mysticalworld:thatch"
   }
 }

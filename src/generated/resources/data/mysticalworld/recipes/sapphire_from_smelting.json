@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.125,
   "ingredient": {
     "tag": "forge:ores/sapphire"
   },
-  "result": "mysticalworld:sapphire",
-  "experience": 0.125,
-  "cookingtime": 200
+  "result": "mysticalworld:sapphire"
 }

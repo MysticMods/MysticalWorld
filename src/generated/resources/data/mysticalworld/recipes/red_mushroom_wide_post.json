@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "X",
-    "X",
-    "X"
-  ],
   "key": {
     "X": {
       "item": "minecraft:red_mushroom_block"
     }
   },
+  "pattern": [
+    "X",
+    "X",
+    "X"
+  ],
   "result": {
-    "item": "mysticalworld:red_mushroom_wide_post",
-    "count": 6
+    "count": 6,
+    "item": "mysticalworld:red_mushroom_wide_post"
   }
 }

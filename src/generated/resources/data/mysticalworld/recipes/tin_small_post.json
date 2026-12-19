@@ -1,16 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "X",
-    "X"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:tin_block"
     }
   },
+  "pattern": [
+    "X",
+    "X"
+  ],
   "result": {
-    "item": "mysticalworld:tin_small_post",
-    "count": 4
+    "count": 4,
+    "item": "mysticalworld:tin_small_post"
   }
 }

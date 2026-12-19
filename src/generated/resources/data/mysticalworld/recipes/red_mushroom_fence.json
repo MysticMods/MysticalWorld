@@ -1,19 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "tag": "forge:rods/wooden"
+    },
+    "W": {
+      "item": "minecraft:red_mushroom_block"
+    }
+  },
   "pattern": [
     "W#W",
     "W#W"
   ],
-  "key": {
-    "W": {
-      "item": "minecraft:red_mushroom_block"
-    },
-    "#": {
-      "tag": "forge:rods/wooden"
-    }
-  },
   "result": {
-    "item": "mysticalworld:red_mushroom_fence",
-    "count": 3
+    "count": 3,
+    "item": "mysticalworld:red_mushroom_fence"
   }
 }

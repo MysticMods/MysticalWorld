@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "X  ",
-    "XX ",
-    "XXX"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:sapphire_block"
     }
   },
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
   "result": {
-    "item": "mysticalworld:sapphire_stairs",
-    "count": 4
+    "count": 4,
+    "item": "mysticalworld:sapphire_stairs"
   }
 }

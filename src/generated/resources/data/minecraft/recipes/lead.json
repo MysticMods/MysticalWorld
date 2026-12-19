@@ -1,20 +1,20 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "tag": "forge:slimeballs"
+    },
+    "S": {
+      "tag": "forge:string"
+    }
+  },
   "pattern": [
     "SS ",
     "SB ",
     "  S"
   ],
-  "key": {
-    "S": {
-      "tag": "forge:string"
-    },
-    "B": {
-      "tag": "forge:slimeballs"
-    }
-  },
   "result": {
-    "item": "minecraft:lead",
-    "count": 2
+    "count": 2,
+    "item": "minecraft:lead"
   }
 }

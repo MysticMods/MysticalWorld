@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 2,
   "ingredient": {
     "item": "mysticalworld:thatch"
   },
-  "result": "mysticalworld:thatch_small_post",
-  "count": 2
+  "result": "mysticalworld:thatch_small_post"
 }

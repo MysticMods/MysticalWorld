@@ -1,16 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XXX",
-    "XXX"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:soft_stone"
     }
   },
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
   "result": {
-    "item": "mysticalworld:soft_stone_wall",
-    "count": 6
+    "count": 6,
+    "item": "mysticalworld:soft_stone_wall"
   }
 }

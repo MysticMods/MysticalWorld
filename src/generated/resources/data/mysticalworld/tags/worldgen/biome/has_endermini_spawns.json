@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:is_end",
+    {
+      "id": "#forge:is_end",
+      "required": false
+    },
+    {
+      "id": "#c:in_the_end",
+      "required": false
+    }
+  ]
+}

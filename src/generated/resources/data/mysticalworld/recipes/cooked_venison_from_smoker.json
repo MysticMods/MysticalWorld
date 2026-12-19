@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smoking",
+  "cookingtime": 100,
+  "experience": 0.15,
   "ingredient": {
     "item": "mysticalworld:venison"
   },
-  "result": "mysticalworld:cooked_venison",
-  "experience": 0.15,
-  "cookingtime": 100
+  "result": "mysticalworld:cooked_venison"
 }

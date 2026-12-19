@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "X": {
+      "tag": "forge:gems/diamond"
+    }
+  },
   "pattern": [
     " X",
     "S "
   ],
-  "key": {
-    "X": {
-      "tag": "forge:gems/diamond"
-    },
-    "S": {
-      "tag": "forge:rods/wooden"
-    }
-  },
   "result": {
     "item": "mysticalworld:diamond_knife"
   }

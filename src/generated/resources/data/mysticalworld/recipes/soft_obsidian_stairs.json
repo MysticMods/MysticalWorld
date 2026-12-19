@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "X  ",
-    "XX ",
-    "XXX"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:soft_obsidian"
     }
   },
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
   "result": {
-    "item": "mysticalworld:soft_obsidian_stairs",
-    "count": 4
+    "count": 4,
+    "item": "mysticalworld:soft_obsidian_stairs"
   }
 }

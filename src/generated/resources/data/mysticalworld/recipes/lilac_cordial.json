@@ -1,26 +1,26 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "1S1",
-    "BWB",
-    "BSB"
-  ],
   "key": {
     "1": {
       "item": "minecraft:lilac"
     },
-    "S": {
-      "item": "minecraft:sugar"
-    },
     "B": {
       "item": "minecraft:glass_bottle"
+    },
+    "S": {
+      "item": "minecraft:sugar"
     },
     "W": {
       "item": "minecraft:water_bucket"
     }
   },
+  "pattern": [
+    "1S1",
+    "BWB",
+    "BSB"
+  ],
   "result": {
-    "item": "mysticalworld:lilac_cordial",
-    "count": 4
+    "count": 4,
+    "item": "mysticalworld:lilac_cordial"
   }
 }

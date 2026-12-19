@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 1,
   "ingredient": {
     "item": "mysticalworld:blackened_stone"
   },
-  "result": "mysticalworld:blackened_stone_pressure_plate",
-  "count": 1
+  "result": "mysticalworld:blackened_stone_pressure_plate"
 }

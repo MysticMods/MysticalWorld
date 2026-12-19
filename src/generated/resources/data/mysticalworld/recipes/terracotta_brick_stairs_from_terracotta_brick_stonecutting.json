@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 1,
   "ingredient": {
     "item": "mysticalworld:terracotta_brick"
   },
-  "result": "mysticalworld:terracotta_brick_stairs",
-  "count": 1
+  "result": "mysticalworld:terracotta_brick_stairs"
 }

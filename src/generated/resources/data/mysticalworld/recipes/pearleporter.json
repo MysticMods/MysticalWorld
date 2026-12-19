@@ -1,10 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " GP",
-    " SG",
-    "S  "
-  ],
   "key": {
     "G": {
       "tag": "forge:nuggets/gold"
@@ -16,6 +11,11 @@
       "tag": "forge:rods/wooden"
     }
   },
+  "pattern": [
+    " GP",
+    " SG",
+    "S  "
+  ],
   "result": {
     "item": "mysticalworld:pearleporter"
   }

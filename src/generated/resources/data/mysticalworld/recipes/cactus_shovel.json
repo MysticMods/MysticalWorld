@@ -1,18 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "X": {
+      "item": "minecraft:cactus"
+    }
+  },
   "pattern": [
     "X",
     "S",
     "S"
   ],
-  "key": {
-    "X": {
-      "item": "minecraft:cactus"
-    },
-    "S": {
-      "tag": "forge:rods/wooden"
-    }
-  },
   "result": {
     "item": "mysticalworld:cactus_shovel"
   }

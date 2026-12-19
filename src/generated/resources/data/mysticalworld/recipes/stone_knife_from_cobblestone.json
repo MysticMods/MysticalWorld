@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "X": {
+      "tag": "forge:cobblestone"
+    }
+  },
   "pattern": [
     " X",
     "S "
   ],
-  "key": {
-    "X": {
-      "tag": "forge:cobblestone"
-    },
-    "S": {
-      "tag": "forge:rods/wooden"
-    }
-  },
   "result": {
     "item": "mysticalworld:stone_knife"
   }

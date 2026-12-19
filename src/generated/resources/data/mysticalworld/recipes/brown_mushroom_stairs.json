@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "X  ",
-    "XX ",
-    "XXX"
-  ],
   "key": {
     "X": {
       "item": "minecraft:brown_mushroom_block"
     }
   },
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
   "result": {
-    "item": "mysticalworld:brown_mushroom_stairs",
-    "count": 4
+    "count": 4,
+    "item": "mysticalworld:brown_mushroom_stairs"
   }
 }

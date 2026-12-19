@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
+  "count": 1,
   "ingredient": {
     "item": "mysticalworld:mud_brick"
   },
-  "result": "mysticalworld:mud_brick_button",
-  "count": 1
+  "result": "mysticalworld:mud_brick_button"
 }

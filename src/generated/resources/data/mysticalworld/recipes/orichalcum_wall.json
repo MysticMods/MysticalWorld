@@ -1,16 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "XXX",
-    "XXX"
-  ],
   "key": {
     "X": {
       "item": "mysticalworld:orichalcum_block"
     }
   },
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
   "result": {
-    "item": "mysticalworld:orichalcum_wall",
-    "count": 6
+    "count": 6,
+    "item": "mysticalworld:orichalcum_wall"
   }
 }

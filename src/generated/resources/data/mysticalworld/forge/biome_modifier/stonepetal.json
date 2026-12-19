@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalworld:has_stonepetal",
+  "features": "mysticalworld:stonepetal_patch",
+  "step": "vegetal_decoration"
+}

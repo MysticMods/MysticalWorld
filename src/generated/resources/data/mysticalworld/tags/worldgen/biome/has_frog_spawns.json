@@ -1,0 +1,28 @@
+{
+  "values": [
+    "#minecraft:is_jungle",
+    "#minecraft:is_beach",
+    "#minecraft:is_river",
+    "#minecraft:has_structure/ruined_portal_swamp",
+    {
+      "id": "#forge:is_swamp",
+      "required": false
+    },
+    {
+      "id": "#c:swamp",
+      "required": false
+    },
+    {
+      "id": "#c:jungle",
+      "required": false
+    },
+    {
+      "id": "#c:beach",
+      "required": false
+    },
+    {
+      "id": "#c:river",
+      "required": false
+    }
+  ]
+}

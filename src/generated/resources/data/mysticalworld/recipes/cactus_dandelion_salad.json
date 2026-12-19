@@ -1,23 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "C": {
+      "item": "minecraft:cactus"
+    },
+    "D": {
+      "item": "minecraft:dandelion"
+    }
+  },
   "pattern": [
     "DCD",
     "CDC",
     "BBB"
   ],
-  "key": {
-    "D": {
-      "item": "minecraft:dandelion"
-    },
-    "C": {
-      "item": "minecraft:cactus"
-    },
-    "B": {
-      "item": "minecraft:bowl"
-    }
-  },
   "result": {
-    "item": "mysticalworld:cactus_dandelion_salad",
-    "count": 3
+    "count": 3,
+    "item": "mysticalworld:cactus_dandelion_salad"
   }
 }

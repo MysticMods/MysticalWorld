@@ -1,18 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "X": {
+      "tag": "forge:ingots/lead"
+    }
+  },
   "pattern": [
     "XXX",
     " S ",
     " S "
   ],
-  "key": {
-    "X": {
-      "tag": "forge:ingots/lead"
-    },
-    "S": {
-      "tag": "forge:rods/wooden"
-    }
-  },
   "result": {
     "item": "mysticalworld:lead_pickaxe"
   }

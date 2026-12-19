@@ -1,0 +1,22 @@
+{
+  "values": [
+    "#minecraft:is_mountain",
+    "#minecraft:is_hill",
+    {
+      "id": "#forge:is_mountain",
+      "required": false
+    },
+    {
+      "id": "#forge:is_peak",
+      "required": false
+    },
+    {
+      "id": "#forge:is_slope",
+      "required": false
+    },
+    {
+      "id": "#c:mountain",
+      "required": false
+    }
+  ]
+}

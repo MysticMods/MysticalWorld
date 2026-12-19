@@ -1,9 +1,9 @@
 {
   "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.125,
   "ingredient": {
     "tag": "forge:dusts/orichalcum"
   },
-  "result": "mysticalworld:orichalcum_ingot",
-  "experience": 0.125,
-  "cookingtime": 100
+  "result": "mysticalworld:orichalcum_ingot"
 }

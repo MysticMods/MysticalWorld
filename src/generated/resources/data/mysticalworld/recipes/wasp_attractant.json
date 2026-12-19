@@ -12,7 +12,7 @@
     }
   ],
   "result": {
-    "item": "mysticalworld:wasp_attractant",
-    "count": 4
+    "count": 4,
+    "item": "mysticalworld:wasp_attractant"
   }
 }
