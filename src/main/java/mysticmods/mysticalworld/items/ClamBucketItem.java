@@ -24,12 +24,15 @@ public class ClamBucketItem extends BucketItem {
     super(p_i49022_2_, builder);
   }
 
-  public void checkExtraContent(Level level, ItemStack stack, BlockPos pos) {
-    if (level instanceof ServerLevel) {
-      this.spawn((ServerLevel) level, stack, pos);
+  @Override
+  public void checkExtraContent(@org.jetbrains.annotations.Nullable Player pPlayer, Level pLevel, ItemStack pContainerStack, BlockPos pPos) {
+    super.checkExtraContent(pPlayer, pLevel, pContainerStack, pPos);
+    if (pLevel instanceof ServerLevel) {
+      this.spawn((ServerLevel) pLevel, pContainerStack, pPos);
     }
   }
 
+  @Override
   protected void playEmptySound(@Nullable Player pPlayer, LevelAccessor pLevel, BlockPos pPos) {
     pLevel.playSound(pPlayer, pPos, SoundEvents.BUCKET_EMPTY_FISH, SoundSource.NEUTRAL, 1.0F, 1.0F);
   }
